@@ -16,7 +16,9 @@ func _process(delta: float) -> void:
 	elif shapeee == 1:
 		Input.set_custom_mouse_cursor(hover, 0,Vector2(19,19))
 	else:
-		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))		
+		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))
+		
+	print($Cog.rotation_degrees.z)
 
 func _cog_mouse_entered() -> void:
 	shapeee = 1
@@ -33,5 +35,4 @@ func _cog_mouse_exited() -> void:
 func _cog_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		$Cog/Tick.play()
-		$Cog.rotate_z(deg_to_rad(15))
-	print($Cog.rotation)
+		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -20, -180)
