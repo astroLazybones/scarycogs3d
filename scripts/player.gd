@@ -14,6 +14,5 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion && !Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		print(event.relative.x)
-		self.rotation.y = self.rotation.y + event.relative.x/-1000
-		self.rotation.x = max(min(self.rotation.x + event.relative.y/-1000, deg_to_rad(85)), deg_to_rad(-85))
+		self.rotation.y = self.rotation.y + event.relative.x/-500
+		self.rotation.x = max(min(self.rotation.x + event.relative.y/-500, deg_to_rad(85)), deg_to_rad(-85))
