@@ -66,7 +66,7 @@ script = ExtResource("4_8h30a")
 environment = SubResource("Environment_88gup")
 
 [node name="Cog" type="StaticBody3D" parent="." unique_id=686191070]
-transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -2.9637103)
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -2.9)
 script = ExtResource("5_ut7mc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cog" unique_id=1112837032]
@@ -74,6 +74,8 @@ shape = SubResource("BoxShape3D_tnfip")
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="Cog" unique_id=1101786254]
 stream = ExtResource("5_6iwk6")
+pitch_scale = 3.0
+max_polyphony = 2
 
 [node name="CogArt" type="Sprite3D" parent="Cog" unique_id=874067358]
 offset = Vector2(4, 0)
@@ -81,18 +83,20 @@ shaded = true
 texture = ExtResource("7_8h30a")
 
 [node name="Pipe" type="StaticBody3D" parent="." unique_id=446789668]
-transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -2.9637103)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -3.5)
 
 [node name="Pipemesh" type="MeshInstance3D" parent="Pipe" unique_id=1100801940]
-transform = Transform3D(0.3615447, -0.93235475, 0, 0.93235475, 0.3615447, 0, 0, 0, 1, 0.35542238, 0.007617107, -0.7167721)
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_8h30a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe" unique_id=332054565]
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -2.0362897)
 shape = SubResource("BoxShape3D_8h30a")
 
-[node name="Bulblight" type="SpotLight3D" parent="." unique_id=762109596]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.9, 0)
+[node name="Lighting" type="AreaLight3D" parent="." unique_id=841537485]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.7120705, 0)
+light_energy = 2.231
+area_range = 4096.0
 
 [connection signal="input_event" from="Cog" to="." method="_cog_input_event"]
 [connection signal="mouse_entered" from="Cog" to="." method="_cog_mouse_entered"]
