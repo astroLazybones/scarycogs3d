@@ -6,9 +6,18 @@
 [node name="Node2D" type="Node2D" unique_id=2138380987]
 
 [node name="Headphones" type="Sprite2D" parent="." unique_id=1151832198]
+z_index = 2
 position = Vector2(316, 138)
 texture = ExtResource("1_litx4")
 
 [node name="Reccomended" type="Sprite2D" parent="." unique_id=1588615617]
+z_index = 1
 position = Vector2(315, 323)
 texture = ExtResource("2_jwga3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=204456119]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 651.0
+offset_bottom = 490.0
+color = Color(0.071639694, 0.021126483, 7.52043e-09, 1)
