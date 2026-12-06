@@ -1,14 +1,26 @@
 [gd_scene format=3 uid="uid://d0ymjusi2twvl"]
 
-[ext_resource type="Script" uid="uid://doxrwtmao1v4v" path="res://room.gd" id="1_tnfip"]
+[ext_resource type="Script" uid="uid://doxrwtmao1v4v" path="res://scripts/room.gd" id="1_tnfip"]
 [ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="2_6iwk6"]
 [ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="3_ut7mc"]
 [ext_resource type="Script" uid="uid://tsod1pyi6547" path="res://scripts/player.gd" id="4_8h30a"]
-[ext_resource type="Script" uid="uid://cqwcd67q7e7v5" path="res://scripts/collision_shape_3d.gd" id="5_6iwk6"]
+[ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="5_6iwk6"]
 
 [sub_resource type="Environment" id="Environment_88gup"]
 fog_light_color = Color(0.99993545, 0.4390655, 0.41256496, 1)
 adjustment_enabled = true
+
+[sub_resource type="GDScript" id="GDScript_6iwk6"]
+script/source = "extends StaticBody3D
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tnfip"]
 
@@ -59,12 +71,19 @@ script = ExtResource("4_8h30a")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2095454398]
 environment = SubResource("Environment_88gup")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=686191070]
+[node name="Cog" type="StaticBody3D" parent="." unique_id=686191070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.9637103)
-script = ExtResource("5_6iwk6")
+script = SubResource("GDScript_6iwk6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1112837032]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cog" unique_id=1112837032]
 shape = SubResource("BoxShape3D_tnfip")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2146615237]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cog" unique_id=2146615237]
 mesh = SubResource("BoxMesh_tnfip")
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="Cog" unique_id=1101786254]
+stream = ExtResource("5_6iwk6")
+
+[connection signal="input_event" from="Cog" to="." method="_on_static_body_3d_input_event"]
+[connection signal="mouse_entered" from="Cog" to="." method="_on_static_body_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Cog" to="." method="_on_static_body_3d_mouse_exited"]
