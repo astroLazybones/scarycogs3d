@@ -61,10 +61,10 @@ environment = SubResource("Environment_88gup")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=686191070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.9637103)
+script = ExtResource("5_6iwk6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1112837032]
 shape = SubResource("BoxShape3D_tnfip")
-script = ExtResource("5_6iwk6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2146615237]
 mesh = SubResource("BoxMesh_tnfip")
