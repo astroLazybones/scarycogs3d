@@ -1,50 +1,50 @@
 [gd_scene format=3 uid="uid://d0ymjusi2twvl"]
 
-[ext_resource type="Script" uid="uid://tsod1pyi6547" path="res://scripts/player.gd" id="1_4o3f6"]
-[ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="1_88gup"]
-[ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="1_bisa2"]
-[ext_resource type="Script" uid="uid://doxrwtmao1v4v" path="res://room.gd" id="1_v5vuv"]
+[ext_resource type="Script" uid="uid://doxrwtmao1v4v" path="res://room.gd" id="1_tnfip"]
+[ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="2_6iwk6"]
+[ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="3_ut7mc"]
+[ext_resource type="Script" uid="uid://tsod1pyi6547" path="res://scripts/player.gd" id="4_8h30a"]
 
 [sub_resource type="Environment" id="Environment_88gup"]
 fog_light_color = Color(0.99993545, 0.4390655, 0.41256496, 1)
 
 [node name="Node3D" type="Node3D" unique_id=343273922]
-script = ExtResource("1_v5vuv")
+script = ExtResource("1_tnfip")
 
 [node name="Floor" type="Sprite3D" parent="." unique_id=1986166356]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5, 0)
 shaded = true
-texture = ExtResource("1_bisa2")
+texture = ExtResource("2_6iwk6")
 
 [node name="SouthWall" type="Sprite3D" parent="." unique_id=1589300686 groups=["Walls"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 shaded = true
-texture = ExtResource("1_88gup")
+texture = ExtResource("3_ut7mc")
 
 [node name="NorthWall" type="Sprite3D" parent="." unique_id=181897712 groups=["Walls"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 shaded = true
-texture = ExtResource("1_88gup")
+texture = ExtResource("3_ut7mc")
 
 [node name="WestWall" type="Sprite3D" parent="." unique_id=69529741 groups=["Walls"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 0)
 shaded = true
-texture = ExtResource("1_88gup")
+texture = ExtResource("3_ut7mc")
 
 [node name="EastWall" type="Sprite3D" parent="." unique_id=905174131 groups=["Walls"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
 shaded = true
-texture = ExtResource("1_88gup")
+texture = ExtResource("3_ut7mc")
 
 [node name="Roof" type="Sprite3D" parent="." unique_id=971175611]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 0)
 shaded = true
-texture = ExtResource("1_bisa2")
+texture = ExtResource("2_6iwk6")
 
 [node name="Player" type="Camera3D" parent="." unique_id=576817626]
 current = true
 fov = 90.0
-script = ExtResource("1_4o3f6")
+script = ExtResource("4_8h30a")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2095454398]
 environment = SubResource("Environment_88gup")
