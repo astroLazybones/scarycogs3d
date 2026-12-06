@@ -53,10 +53,13 @@ func _on_vent_button_mouse_entered() -> void:
 
 func _on_vent_button_mouse_exited() -> void:
 	shapeee = 2
-	
+
+
+# now all at once (sounded cool)
+
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && cogg == true:
-		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -2, -180)
+		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -1, -180)
 	if $SouthWall/Fan/FanSound.playing:
 		$SouthWall/Fan.rotate_z(-0.2)
 		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.0005, 0)
