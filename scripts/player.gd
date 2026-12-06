@@ -13,6 +13,10 @@ func _process(delta: float) -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion && !Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		self.rotation.y = self.rotation.y + event.relative.x/-500
-		self.rotation.x = max(min(self.rotation.x + event.relative.y/-500, deg_to_rad(85)), deg_to_rad(-85))
+	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		if event is InputEventMouseMotion:
+			self.rotation.y = self.rotation.y + event.relative.x/-500
+			self.rotation.x = max(min(self.rotation.x + event.relative.y/-500, deg_to_rad(85)), deg_to_rad(-85))
+		elif event.is_action_pressed("Clicky"):
+			Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
+	
