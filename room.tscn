@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d0ymjusi2twvl"]
+
+[node name="Node3D" type="Node3D" unique_id=343273922]
+
+[node name="Floor" type="Sprite3D" parent="." unique_id=1986166356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="SouthWall" type="Sprite3D" parent="." unique_id=1589300686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="NorthWall" type="Sprite3D" parent="." unique_id=181897712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="WestWall" type="Sprite3D" parent="." unique_id=69529741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="EastWall" type="Sprite3D" parent="." unique_id=905174131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Roof" type="Sprite3D" parent="." unique_id=971175611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=576817626]
