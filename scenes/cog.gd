@@ -8,4 +8,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	self.rotation.z = min(self.rotation.z + 0.005, deg_to_rad(180))
+	self.rotation.z = min(self.rotation.z + 0.01, deg_to_rad(180))

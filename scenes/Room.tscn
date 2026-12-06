@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="7_8h30a"]
 
 [sub_resource type="Environment" id="Environment_88gup"]
-fog_light_color = Color(0.99993545, 0.4390655, 0.41256496, 1)
+fog_enabled = true
+fog_light_color = Color(0.59673613, 0, 0.07940283, 1)
 adjustment_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tnfip"]
@@ -96,7 +97,7 @@ shape = SubResource("BoxShape3D_8h30a")
 [node name="Lighting" type="AreaLight3D" parent="." unique_id=841537485]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.7120705, 0)
 light_energy = 2.231
-area_range = 4096.0
+area_range = 64.635
 
 [connection signal="input_event" from="Cog" to="." method="_cog_input_event"]
 [connection signal="mouse_entered" from="Cog" to="." method="_cog_mouse_entered"]
