@@ -5,18 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="3_ut7mc"]
 [ext_resource type="Script" uid="uid://tsod1pyi6547" path="res://scripts/player.gd" id="4_8h30a"]
 [ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="5_6iwk6"]
+[ext_resource type="Script" uid="uid://cff3r75t5m12h" path="res://scenes/cog.gd" id="5_ut7mc"]
+[ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="7_8h30a"]
 
 [sub_resource type="Environment" id="Environment_88gup"]
 fog_light_color = Color(0.99993545, 0.4390655, 0.41256496, 1)
 adjustment_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tnfip"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ut7mc"]
-emission = Color(0.93631274, 0, 0.34428847, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_tnfip"]
-material = SubResource("StandardMaterial3D_ut7mc")
 
 [node name="Node3D" type="Node3D" unique_id=343273922]
 script = ExtResource("1_tnfip")
@@ -61,15 +57,17 @@ environment = SubResource("Environment_88gup")
 
 [node name="Cog" type="StaticBody3D" parent="." unique_id=686191070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.9637103)
+script = ExtResource("5_ut7mc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cog" unique_id=1112837032]
 shape = SubResource("BoxShape3D_tnfip")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cog" unique_id=2146615237]
-mesh = SubResource("BoxMesh_tnfip")
-
 [node name="Tick" type="AudioStreamPlayer3D" parent="Cog" unique_id=1101786254]
 stream = ExtResource("5_6iwk6")
+
+[node name="Sprite3D" type="Sprite3D" parent="Cog" unique_id=874067358]
+shaded = true
+texture = ExtResource("7_8h30a")
 
 [connection signal="input_event" from="Cog" to="." method="_cog_input_event"]
 [connection signal="mouse_entered" from="Cog" to="." method="_cog_mouse_entered"]
