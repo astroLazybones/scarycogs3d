@@ -5,6 +5,7 @@ var clicking = preload("res://assets/used/images/crosshair45.png")
 var hover = preload("res://assets/used/images/crosshairhov.png")
 var shapeee = 0
 var cogg = false
+var fogchance = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,8 +19,6 @@ func _process(delta: float) -> void:
 		Input.set_custom_mouse_cursor(hover, 0,Vector2(19,19))
 	else:
 		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))
-		
-	print($Cog.rotation_degrees.z)
 
 # tha cog	
 
@@ -61,5 +60,14 @@ func _physics_process(delta: float) -> void:
 	if $SouthWall/Fan/FanSound.playing:
 		$SouthWall/Fan.rotate_z(-0.2)
 		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.0005, 0)
+		$Fog.playing = false
+		fogchance -= 0.8
 	else:
-		$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.0005, 5.0)
+		if $Fog.playing:
+			$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.0005, 5.0)
+			fogchance = 0
+		elif randi_range(1+fogchance,1000) == 1000:
+			$Fog.playing = true
+		else:
+			fogchance += 1
+			print(fogchance)
