@@ -18,19 +18,19 @@ func _process(delta: float) -> void:
 	else:
 		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))
 
-
-func _on_static_body_3d_mouse_entered() -> void:
+func _cog_mouse_entered() -> void:
 	shapeee = 1
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		Input.set_custom_mouse_cursor(hover, 0,Vector2(19,19))
 
 
-func _on_static_body_3d_mouse_exited() -> void:
+func _cog_mouse_exited() -> void:
 	shapeee = 2
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))
 
 
-func _on_static_body_3d_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
-	if event.is_action_pressed("Clicky"):
+func _cog_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		$Cog/Tick.play()
+		$Cog.rotate_x(deg_to_rad(15))

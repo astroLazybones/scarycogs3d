@@ -10,18 +10,6 @@
 fog_light_color = Color(0.99993545, 0.4390655, 0.41256496, 1)
 adjustment_enabled = true
 
-[sub_resource type="GDScript" id="GDScript_6iwk6"]
-script/source = "extends StaticBody3D
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_tnfip"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ut7mc"]
@@ -73,7 +61,6 @@ environment = SubResource("Environment_88gup")
 
 [node name="Cog" type="StaticBody3D" parent="." unique_id=686191070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.9637103)
-script = SubResource("GDScript_6iwk6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cog" unique_id=1112837032]
 shape = SubResource("BoxShape3D_tnfip")
@@ -84,6 +71,6 @@ mesh = SubResource("BoxMesh_tnfip")
 [node name="Tick" type="AudioStreamPlayer3D" parent="Cog" unique_id=1101786254]
 stream = ExtResource("5_6iwk6")
 
-[connection signal="input_event" from="Cog" to="." method="_on_static_body_3d_input_event"]
-[connection signal="mouse_entered" from="Cog" to="." method="_on_static_body_3d_mouse_entered"]
-[connection signal="mouse_exited" from="Cog" to="." method="_on_static_body_3d_mouse_exited"]
+[connection signal="input_event" from="Cog" to="." method="_cog_input_event"]
+[connection signal="mouse_entered" from="Cog" to="." method="_cog_mouse_entered"]
+[connection signal="mouse_exited" from="Cog" to="." method="_cog_mouse_exited"]
