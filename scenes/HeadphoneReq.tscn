@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d2e3o1id5bqox"]
+
+[ext_resource type="Texture2D" uid="uid://bbio8p2vrwhpr" path="res://assets/used/images/headphones.png" id="1_litx4"]
+[ext_resource type="Texture2D" uid="uid://dblpy84ss8d04" path="res://assets/used/images/reccomended.png" id="2_jwga3"]
+
+[node name="Node2D" type="Node2D" unique_id=2138380987]
+
+[node name="Headphones" type="Sprite2D" parent="." unique_id=1151832198]
+position = Vector2(316, 138)
+texture = ExtResource("1_litx4")
+
+[node name="Reccomended" type="Sprite2D" parent="." unique_id=1588615617]
+position = Vector2(315, 323)
+texture = ExtResource("2_jwga3")
