@@ -4,6 +4,7 @@ var regular = preload("res://assets/used/images/crosshair.png")
 var clicking = preload("res://assets/used/images/crosshair45.png")
 var hover = preload("res://assets/used/images/crosshairhov.png")
 var shapeee = 0
+var cogg = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _process(delta: float) -> void:
 # tha cog	
 
 func _cog_mouse_entered() -> void:
+	cogg = true
 	shapeee = 1
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		Input.set_custom_mouse_cursor(hover, 0,Vector2(19,19))
@@ -30,6 +32,7 @@ func _cog_mouse_entered() -> void:
 		$Cog/Tick.play()
 
 func _cog_mouse_exited() -> void:
+	cogg = false
 	shapeee = 2
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))
@@ -38,8 +41,6 @@ func _cog_mouse_exited() -> void:
 func _cog_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		$Cog/Tick.play()
-	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision"):
-		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -2, -180)
 
 # vent / fog
 
@@ -55,7 +56,9 @@ func _on_vent_button_mouse_exited() -> void:
 	shapeee = 2
 	
 func _physics_process(delta: float) -> void:
+	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && cogg == true:
+		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -2, -180)
 	if $FanSound.playing:
-		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.fog_light_energy - 0.01, 0.0)
+		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.004, 0.0)
 	else:
-		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.fog_light_energy + 0.005, 5.0)
+		$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.001, 5.0)

@@ -11,7 +11,7 @@
 [sub_resource type="Environment" id="Environment_88gup"]
 fog_enabled = true
 fog_light_color = Color(1, 1, 1, 1)
-fog_light_energy = 5.0
+fog_light_energy = 0.0
 adjustment_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tnfip"]
@@ -116,6 +116,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.094309)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="VentButton" unique_id=1699917825]
 shape = SubResource("BoxShape3D_ey61u")
+debug_color = Color(0.8039216, 0, 0.49411765, 0.45490196)
 
 [node name="Button" type="MeshInstance3D" parent="VentButton" unique_id=337949972]
 mesh = SubResource("BoxMesh_lygdb")
