@@ -16,22 +16,22 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -
 shaded = true
 texture = ExtResource("2_6iwk6")
 
-[node name="SouthWall" type="Sprite3D" parent="." unique_id=1589300686 groups=["Walls"]]
+[node name="SouthWall" type="Sprite3D" parent="." unique_id=1589300686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 shaded = true
 texture = ExtResource("3_ut7mc")
 
-[node name="NorthWall" type="Sprite3D" parent="." unique_id=181897712 groups=["Walls"]]
+[node name="NorthWall" type="Sprite3D" parent="." unique_id=181897712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 shaded = true
 texture = ExtResource("3_ut7mc")
 
-[node name="WestWall" type="Sprite3D" parent="." unique_id=69529741 groups=["Walls"]]
+[node name="WestWall" type="Sprite3D" parent="." unique_id=69529741]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 0)
 shaded = true
 texture = ExtResource("3_ut7mc")
 
-[node name="EastWall" type="Sprite3D" parent="." unique_id=905174131 groups=["Walls"]]
+[node name="EastWall" type="Sprite3D" parent="." unique_id=905174131]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
 shaded = true
 texture = ExtResource("3_ut7mc")
