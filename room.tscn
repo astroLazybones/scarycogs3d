@@ -1,29 +1,45 @@
 [gd_scene format=3 uid="uid://d0ymjusi2twvl"]
 
 [ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="1_88gup"]
+[ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="1_bisa2"]
+
+[sub_resource type="Environment" id="Environment_88gup"]
+fog_enabled = true
+fog_light_color = Color(0.3574918, 0, 0.03014174, 1)
 
 [node name="Node3D" type="Node3D" unique_id=343273922]
 
 [node name="Floor" type="Sprite3D" parent="." unique_id=1986166356]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5, 0)
+shaded = true
+texture = ExtResource("1_bisa2")
 
 [node name="SouthWall" type="Sprite3D" parent="." unique_id=1589300686]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+shaded = true
 texture = ExtResource("1_88gup")
 
 [node name="NorthWall" type="Sprite3D" parent="." unique_id=181897712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+shaded = true
 texture = ExtResource("1_88gup")
 
 [node name="WestWall" type="Sprite3D" parent="." unique_id=69529741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 0)
+shaded = true
 texture = ExtResource("1_88gup")
 
 [node name="EastWall" type="Sprite3D" parent="." unique_id=905174131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
+shaded = true
 texture = ExtResource("1_88gup")
 
 [node name="Roof" type="Sprite3D" parent="." unique_id=971175611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shaded = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=576817626]
+fov = 93.2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2095454398]
+environment = SubResource("Environment_88gup")
