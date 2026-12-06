@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d2qp02xnel2b" path="res://scenes/headphone_req.gd" id="1_jwga3"]
 [ext_resource type="Texture2D" uid="uid://bbio8p2vrwhpr" path="res://assets/used/images/headphones.png" id="1_litx4"]
 [ext_resource type="Texture2D" uid="uid://dblpy84ss8d04" path="res://assets/used/images/reccomended.png" id="2_jwga3"]
+[ext_resource type="Texture2D" uid="uid://cxqymrgt0pmde" path="res://assets/used/images/clickcontinue.png" id="4_4uor3"]
 
 [node name="Node2D" type="Node2D" unique_id=2138380987]
 script = ExtResource("1_jwga3")
@@ -31,3 +32,10 @@ offset_top = -10.0
 offset_right = 674.0
 offset_bottom = 510.0
 color = Color(0, 0, 0, 0)
+
+[node name="Clickcontinue" type="Sprite2D" parent="." unique_id=1176981434]
+modulate = Color(1, 1, 1, 0.14509805)
+z_index = 1
+position = Vector2(494, 249)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_4uor3")

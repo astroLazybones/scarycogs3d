@@ -133,7 +133,7 @@ light_energy = 2.231
 area_range = 64.635
 
 [node name="VentButton" type="StaticBody3D" parent="." unique_id=821008497]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.094309)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76777625, 3.7857704, 5.094309)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="VentButton" unique_id=1699917825]
 shape = SubResource("BoxShape3D_ey61u")
