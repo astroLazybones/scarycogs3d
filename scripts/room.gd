@@ -31,6 +31,6 @@ func _cog_mouse_exited() -> void:
 
 
 func _cog_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
-	if Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
+	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		$Cog/Tick.play()
 		$Cog.rotate_z(deg_to_rad(15))
