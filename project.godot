@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ScaryCogs3D(PLACEHOLDERNAMECHANGELATER)"
-run/main_scene="uid://d0ymjusi2twvl"
+run/main_scene="uid://d2e3o1id5bqox"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 

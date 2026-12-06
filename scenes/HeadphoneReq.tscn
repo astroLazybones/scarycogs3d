@@ -10,8 +10,8 @@ script = ExtResource("1_jwga3")
 [node name="BG" type="ColorRect" parent="." unique_id=2067803424]
 offset_left = -20.0
 offset_top = -20.0
-offset_right = 641.0
-offset_bottom = 480.0
+offset_right = 657.0
+offset_bottom = 490.0
 color = Color(0.07058824, 0, 0.019607844, 1)
 
 [node name="Headphones" type="Sprite2D" parent="." unique_id=1151832198]
@@ -28,6 +28,6 @@ texture = ExtResource("2_jwga3")
 z_index = 4
 offset_left = -10.0
 offset_top = -10.0
-offset_right = 651.0
-offset_bottom = 490.0
+offset_right = 674.0
+offset_bottom = 510.0
 color = Color(0, 0, 0, 0)

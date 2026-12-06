@@ -19,7 +19,8 @@ func _process(delta: float) -> void:
 		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))
 		
 	print($Cog.rotation_degrees.z)
-	
+
+# tha cog	
 
 func _cog_mouse_entered() -> void:
 	shapeee = 1
@@ -39,3 +40,22 @@ func _cog_input_event(camera: Node, event: InputEvent, event_position: Vector3, 
 		$Cog/Tick.play()
 	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -2, -180)
+
+# vent / fog
+
+func _on_vent_button_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
+		$Cog/Tick.play()
+		$FanSound.playing = !$FanSound.playing
+
+func _on_vent_button_mouse_entered() -> void:
+	shapeee = 1
+
+func _on_vent_button_mouse_exited() -> void:
+	shapeee = 2
+	
+func _physics_process(delta: float) -> void:
+	if $FanSound.playing:
+		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.fog_light_energy - 0.01, 0.0)
+	else:
+		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.fog_light_energy + 0.005, 5.0)
