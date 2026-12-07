@@ -13,8 +13,6 @@ size = Vector3(1.4, 0.6, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_4l16e"]
 size = Vector3(2.85, 1.4, 0.12)
 
-[sub_resource type="Environment" id="Environment_8k5og"]
-
 [node name="TitleScreen" type="Node3D" unique_id=1447735531]
 script = ExtResource("1_ch40n")
 
@@ -49,9 +47,6 @@ shape = SubResource("BoxShape3D_4l16e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, -0.25, 0)
 texture_filter = 0
 texture = ExtResource("3_dfj8j")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1808978953]
-environment = SubResource("Environment_8k5og")
 
 [node name="Fade" type="Sprite3D" parent="." unique_id=1704701316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29412246)

@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="7_8h30a"]
 [ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="10_b5ryx"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="11_3q5rq"]
+[ext_resource type="Script" uid="uid://c4ik40goggcwe" path="res://scripts/goop.gd" id="14_rqwvl"]
+[ext_resource type="AudioStream" uid="uid://cusxxfurrmb78" path="res://assets/used/sounds/squeltch.wav" id="15_0mkbn"]
 [ext_resource type="Script" uid="uid://c1cawjfcko3u1" path="res://scripts/codeman.gd" id="15_4xoq1"]
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="16_26qdf"]
 [ext_resource type="AudioStream" uid="uid://djhq7pviq6i2q" path="res://assets/used/sounds/wrong.wav" id="17_xihw3"]
@@ -44,8 +46,11 @@ material = SubResource("StandardMaterial3D_60boe")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ey61u"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_100yv"]
+size = Vector3(0.04437256, 0.19921875, 0.45996094)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_582ws"]
-size = Vector3(1.0782661, 1, 1)
+size = Vector3(1.0782661, 1, 0.36201477)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mkbn"]
 albedo_color = Color(0, 1, 0, 1)
@@ -176,6 +181,19 @@ pixel_size = 0.02
 shaded = true
 texture_filter = 0
 texture = ExtResource("11_3q5rq")
+script = ExtResource("14_rqwvl")
+
+[node name="Honk" type="StaticBody3D" parent="Pipe" unique_id=290536764]
+transform = Transform3D(-4.3711168e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711168e-08, -2.1202106, 0.5649209, 0.041237116)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe/Honk" unique_id=39597536]
+transform = Transform3D(1, 0, 2.2879476e-12, 0, 1, 0, -2.2879476e-12, 0, 1, -0.04385376, -0.033203125, -0.029785395)
+shape = SubResource("BoxShape3D_100yv")
+
+[node name="Squeltch" type="AudioStreamPlayer3D" parent="Pipe/Honk" unique_id=554355734]
+stream = ExtResource("15_0mkbn")
+volume_db = -21.357
+pitch_scale = 6.4
 
 [node name="Submit" type="StaticBody3D" parent="." unique_id=1700256834]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.7402072, -2.2991085, 4.8515)
@@ -253,28 +271,28 @@ max_polyphony = 2
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.9578834, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Uno" unique_id=1675508417]
-transform = Transform3D(1, 0, 9.592327e-14, 0, 1, 0, -9.592327e-14, 0, 1, 0.054739, 0, 0)
+transform = Transform3D(1, 0, 2.1316282e-13, 0, 1, 0, -2.1316282e-13, 0, 1, 0.054739237, 0, -0.06284332)
 shape = SubResource("BoxShape3D_582ws")
 
 [node name="Dos" type="StaticBody3D" parent="CodeHandler/Keypad" unique_id=1196377100]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.46616226, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Dos" unique_id=1558477971]
-transform = Transform3D(1, 0, 1.4921397e-13, 0, 1, 0, -1.4921397e-13, 0, 1, -0.027626038, 0, 0)
+transform = Transform3D(1, 0, 4.3698378e-13, 0, 1, 0, -4.3698378e-13, 0, 1, -0.02762603, 0, -0.13337708)
 shape = SubResource("BoxShape3D_582ws")
 
 [node name="Tres" type="StaticBody3D" parent="CodeHandler/Keypad" unique_id=806757219]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.8861115, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Tres" unique_id=1814111720]
-transform = Transform3D(1, 0, 9.2370556e-14, 0, 1, 0, -9.2370556e-14, 0, 1, -0.027008057, 0, 0)
+transform = Transform3D(1, 0, 3.1974423e-13, 0, 1, 0, -3.1974423e-13, 0, 1, -0.027008057, 0, -0.16949463)
 shape = SubResource("BoxShape3D_582ws")
 
 [node name="Quatro" type="StaticBody3D" parent="CodeHandler/Keypad" unique_id=1526732490]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.0527892, 0, -2.3841858e-07)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Quatro" unique_id=682003424]
-transform = Transform3D(1, 0, 1.3500312e-13, 0, 1, 0, -1.3500312e-13, 0, 1, -0.04156494, 0, 0)
+transform = Transform3D(1, 0, 1.9895197e-13, 0, 1, 0, -1.9895197e-13, 0, 1, -0.04156494, 0, 0.046722412)
 shape = SubResource("BoxShape3D_582ws")
 
 [node name="Wrong" type="AudioStreamPlayer3D" parent="CodeHandler/Keypad" unique_id=2015837094]
@@ -299,6 +317,7 @@ texture = ExtResource("2_6iwk6")
 [connection signal="input_event" from="VentButton" to="." method="_on_vent_button_input_event"]
 [connection signal="mouse_entered" from="VentButton" to="." method="_on_vent_button_mouse_entered"]
 [connection signal="mouse_exited" from="VentButton" to="." method="_on_vent_button_mouse_exited"]
+[connection signal="input_event" from="Pipe/Honk" to="Pipe" method="_on_honk_input_event"]
 [connection signal="input_event" from="Submit" to="CodeHandler" method="_on_submit_input_event"]
 [connection signal="input_event" from="Clear" to="CodeHandler" method="_on_clear_input_event"]
 [connection signal="input_event" from="CodeHandler/Keypad/Uno" to="CodeHandler" method="_on_uno_input_event"]

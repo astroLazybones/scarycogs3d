@@ -19,7 +19,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			self.rotation.x = max(min(self.rotation.x + event.relative.y/-500, deg_to_rad(85)), deg_to_rad(-85))
 		elif event.is_action_pressed("Clicky"):
 			Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
-		elif event.is_action_pressed("Zoomin"):
-			self.fov = max(self.fov -10, 50)
-		elif event.is_action_pressed("Zoomout"):
-			self.fov = min(self.fov +10, 90)
+	if event.is_action_pressed("Zoomin"):
+		self.fov = max(self.fov -10, 50)
+	elif event.is_action_pressed("Zoomout"):
+		self.fov = min(self.fov +10, 90)
