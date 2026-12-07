@@ -1,3 +1,12 @@
 [gd_scene format=3 uid="uid://cpy7w17cdcuax"]
 
+[ext_resource type="Texture2D" uid="uid://bf0j66pisqtij" path="res://assets/used/images/placeholder.png" id="1_qyuap"]
+
 [node name="TitleScreen" type="Node3D" unique_id=1447735531]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1035207472]
+
+[node name="Title" type="Sprite2D" parent="." unique_id=605907787]
+texture_filter = 1
+position = Vector2(206, 78)
+texture = ExtResource("1_qyuap")
