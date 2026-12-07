@@ -1,0 +1,62 @@
+extends Node
+
+var curdig = 0
+var digs = []
+var solution = [randi_range(1,4), randi_range(1,4), randi_range(1,4), randi_range(1,4)]
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if len(digs) > 0:
+		$Dig1.text = str(digs[0])
+	else:
+		$Dig1.text = "_"
+	if len(digs) > 1:
+		$Dig2.text = str(digs[1])
+	else:
+		$Dig2.text = "_"
+	if len(digs) > 2:
+		$Dig3.text = str(digs[2])
+	else:
+		$Dig3.text = "_"
+	if len(digs) > 3:
+		$Dig4.text = str(digs[3])
+	else:
+		$Dig4.text = "_"
+
+
+func _on_uno_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		if len(digs) <= 3:
+			digs.append(1)
+
+
+func _on_dos_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		if len(digs) <= 3:
+			digs.append(2)
+
+
+func _on_tres_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		if len(digs) <= 3:
+			digs.append(3)
+
+func _on_quatro_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		if len(digs) <= 3:
+			digs.append(4)
+
+
+func _on_clear_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		digs = []
+
+
+func _on_submit_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		if digs == solution:
+			pass

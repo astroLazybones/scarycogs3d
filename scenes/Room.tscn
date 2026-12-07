@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="7_8h30a"]
 [ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="10_b5ryx"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="11_3q5rq"]
-[ext_resource type="Script" uid="uid://c1cawjfcko3u1" path="res://scripts/node.gd" id="15_4xoq1"]
+[ext_resource type="Script" uid="uid://c1cawjfcko3u1" path="res://scripts/codeman.gd" id="15_4xoq1"]
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="16_26qdf"]
 
 [sub_resource type="AudioStreamWAV" id="AudioStreamWAV_lygdb"]
@@ -281,6 +281,8 @@ texture = ExtResource("2_6iwk6")
 [connection signal="input_event" from="VentButton" to="." method="_on_vent_button_input_event"]
 [connection signal="mouse_entered" from="VentButton" to="." method="_on_vent_button_mouse_entered"]
 [connection signal="mouse_exited" from="VentButton" to="." method="_on_vent_button_mouse_exited"]
+[connection signal="input_event" from="Submit" to="CodeHandler" method="_on_submit_input_event"]
+[connection signal="input_event" from="Clear" to="CodeHandler" method="_on_clear_input_event"]
 [connection signal="input_event" from="CodeHandler/Keypad/Uno" to="CodeHandler" method="_on_uno_input_event"]
 [connection signal="input_event" from="CodeHandler/Keypad/Dos" to="CodeHandler" method="_on_dos_input_event"]
 [connection signal="input_event" from="CodeHandler/Keypad/Tres" to="CodeHandler" method="_on_tres_input_event"]
