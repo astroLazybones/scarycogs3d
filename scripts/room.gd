@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 			$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.001, 0.75)
 			print($ZaWarudo.environment.fog_light_energy)
 			fogchance = 0
-		elif randi_range(1+fogchance,2000) == 5000 && fogchance >= 0:
+		elif randi_range(1+fogchance,2000) >= 5000 && fogchance >= 0:
 			$Fog.playing = true
 		else:
 			fogchance += 3
