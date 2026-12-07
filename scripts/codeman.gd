@@ -31,29 +31,34 @@ func _process(delta: float) -> void:
 
 func _on_uno_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		$Keypad/Tick.play()
 		if len(digs) <= 3:
 			digs.append(1)
 
 
 func _on_dos_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		$Keypad/Tick.play()
 		if len(digs) <= 3:
 			digs.append(2)
 
 
 func _on_tres_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		$Keypad/Tick.play()
 		if len(digs) <= 3:
 			digs.append(3)
 
 func _on_quatro_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		$Keypad/Tick.play()
 		if len(digs) <= 3:
 			digs.append(4)
 
 
 func _on_clear_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		$Keypad/Tick.play()
 		digs = []
 		$Dig1.modulate = Color("#ffffff")
 		$Dig2.modulate = Color("#ffffff")
@@ -63,6 +68,7 @@ func _on_clear_input_event(camera: Node, event: InputEvent, event_position: Vect
 
 func _on_submit_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
+		$Keypad/Tick.play()
 		if len(digs) > 3:
 			for i in len(digs):
 				if digs[i] == solution[i]:
@@ -73,4 +79,10 @@ func _on_submit_input_event(camera: Node, event: InputEvent, event_position: Vec
 			$Dig2.modulate = cl[1]
 			$Dig3.modulate = cl[2]
 			$Dig4.modulate = cl[3]
+			if cl == [Color("00b400ff"),Color("00b400ff"),Color("00b400ff"),Color("00b400ff")]:
+				pass
+			else:
+				$Keypad/Wrong.play()
 			cl = []
+		else:
+			$Keypad/Wrong.play()
