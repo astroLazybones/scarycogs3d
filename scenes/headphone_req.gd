@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 	if fadeout == true:
 		$Fade.color = $Fade.color + Color(0,0,0,delta) 
 	if $Fade.color[3] >= 1:
-		get_tree().change_scene_to_file("res://scenes/Room.tscn")
+		get_tree().change_scene_to_file("res://scenes/TitleScreen.tscn")
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Clicky"):

@@ -83,6 +83,7 @@ texture = ExtResource("6_q8bdl")
 [node name="Door" type="Sprite3D" parent="WestWall" unique_id=554734815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4986615, -1.9245155, 0.10678768)
 shaded = true
+texture_filter = 0
 texture = ExtResource("7_0gmcu")
 
 [node name="EastWall" type="Sprite3D" parent="." unique_id=905174131]

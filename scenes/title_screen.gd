@@ -1,0 +1,40 @@
+extends Node3D
+
+var threesixty = 0
+var fadeout = false
+var playbut = false
+var setbut = false
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$Title.rotation.z = cos(deg_to_rad(threesixty*90))/5 - 0.13
+	threesixty = (threesixty + delta)
+	if fadeout == true:
+		$Fade.modulate = $Fade.modulate + Color(0,0,0,delta) 
+	if $Fade.modulate[3] >= 1:
+		get_tree().change_scene_to_file("res://scenes/Room.tscn")
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Clicky"):
+		if playbut:
+			fadeout = true
+		if setbut:
+			fadeout = true
+
+func _on_play_mouse_entered() -> void:
+	playbut = true
+
+func _on_play_mouse_exited() -> void:
+	playbut = false
+
+func _on_settings_mouse_entered() -> void:
+	setbut = true
+
+func _on_settings_mouse_exited() -> void:
+	setbut = true

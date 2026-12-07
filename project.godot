@@ -20,8 +20,6 @@ config/icon="res://icon.svg"
 window/size/viewport_width=640
 window/size/viewport_height=480
 window/stretch/mode="canvas_items"
-mouse_cursor/custom_image="uid://qrsv32f12ggx"
-mouse_cursor/custom_image_hotspot=Vector2(19, 19)
 
 [gui]
 
