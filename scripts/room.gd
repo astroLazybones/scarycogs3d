@@ -60,7 +60,7 @@ func _on_vent_button_mouse_exited() -> void:
 # now all at once (sounded like a cool comment) (probably a bad idea to do this in 1 node though idk)
 
 func _physics_process(delta: float) -> void:
-	if buttonsink && Input.is_action_pressed("Clicky"):
+	if buttonsink && Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		$VentButton.position.z = 5.4
 	else:
 		$VentButton.position.z = 5
