@@ -27,6 +27,10 @@ func _input(event: InputEvent) -> void:
 		if setbut:
 			fadeout = true
 
+# i did this as a work around to a problem that occured during using a the input signal for the buttons
+# buuuuuut it didnt fix it and once i actually fixed it i didnt bother putting this back
+# and i still probably wont unless something happens
+
 func _on_play_mouse_entered() -> void:
 	playbut = true
 
