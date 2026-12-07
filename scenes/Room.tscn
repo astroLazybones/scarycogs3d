@@ -8,12 +8,14 @@
 [ext_resource type="Script" uid="uid://tsod1pyi6547" path="res://scripts/player.gd" id="4_8h30a"]
 [ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="4_lygdb"]
 [ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="5_6iwk6"]
-[ext_resource type="Script" uid="uid://cff3r75t5m12h" path="res://scenes/cog.gd" id="5_ut7mc"]
+[ext_resource type="Script" uid="uid://cff3r75t5m12h" path="res://scripts/cog.gd" id="5_ut7mc"]
 [ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="6_q8bdl"]
 [ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="7_0gmcu"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="7_8h30a"]
 [ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="10_b5ryx"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="11_3q5rq"]
+[ext_resource type="Script" uid="uid://c1cawjfcko3u1" path="res://scripts/node.gd" id="15_4xoq1"]
+[ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="16_26qdf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_582ws"]
 size = Vector3(1.0782661, 1, 1)
@@ -53,7 +55,7 @@ material = SubResource("StandardMaterial3D_26qdf")
 script = ExtResource("1_tnfip")
 
 [node name="Keypad" type="Sprite3D" parent="." unique_id=1711950845]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.9, -3.079, 0.9138788)
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.5477176, -3.079, 0.9138788)
 pixel_size = 0.005
 shaded = true
 texture_filter = 0
@@ -221,6 +223,27 @@ shape = SubResource("BoxShape3D_582ws")
 
 [node name="Button" type="MeshInstance3D" parent="Clear" unique_id=1137984735]
 mesh = SubResource("BoxMesh_582ws")
+
+[node name="CodeHandler" type="Node" parent="." unique_id=1964522683]
+script = ExtResource("15_4xoq1")
+
+[node name="Entry" type="Label3D" parent="CodeHandler" unique_id=1877899712]
+transform = Transform3D(0.09856106, 0, -0.995131, 0, 1, 0, 0.995131, 0, 0.09856106, 3.6209397, -1.4719644, -1.2101805)
+texture_filter = 0
+modulate = Color(0.939356, 0, 0.2299164, 1)
+text = "1234"
+font = ExtResource("16_26qdf")
+font_size = 366
+horizontal_alignment = 0
+uppercase = true
+
+[node name="Back" type="Sprite3D" parent="." unique_id=40519714]
+transform = Transform3D(-6.556708e-08, 0, -1, 0, 1, 0, 1.5, 0, -4.371139e-08, 4.376747, -2.0905187, 0.94719625)
+modulate = Color(0, 0, 0, 1)
+pixel_size = 0.005
+shaded = true
+texture_filter = 0
+texture = ExtResource("2_6iwk6")
 
 [connection signal="input_event" from="Cog" to="." method="_cog_input_event"]
 [connection signal="mouse_entered" from="Cog" to="." method="_cog_mouse_entered"]
