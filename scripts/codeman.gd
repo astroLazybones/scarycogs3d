@@ -2,6 +2,7 @@ extends Node
 
 var curdig = 0
 var digs = []
+var cl = []
 var solution = [randi_range(1,4), randi_range(1,4), randi_range(1,4), randi_range(1,4)]
 
 # Called when the node enters the scene tree for the first time.
@@ -54,9 +55,22 @@ func _on_quatro_input_event(camera: Node, event: InputEvent, event_position: Vec
 func _on_clear_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
 		digs = []
+		$Dig1.modulate = Color("#ffffff")
+		$Dig2.modulate = Color("#ffffff")
+		$Dig3.modulate = Color("#ffffff")
+		$Dig4.modulate = Color("#ffffff")
 
 
 func _on_submit_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") and event.is_action_pressed("Clicky") and Input.is_action_pressed("LockVision"):
-		if digs == solution:
-			pass
+		if len(digs) > 3:
+			for i in len(digs):
+				if digs[i] == solution[i]:
+					cl.append(Color("00b400ff"))
+				else:
+					cl.append(Color("b20000ff"))
+			$Dig1.modulate = cl[0]
+			$Dig2.modulate = cl[1]
+			$Dig3.modulate = cl[2]
+			$Dig4.modulate = cl[3]
+			cl = []

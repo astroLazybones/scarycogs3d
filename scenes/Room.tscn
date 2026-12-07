@@ -193,9 +193,8 @@ mesh = SubResource("BoxMesh_582ws")
 script = ExtResource("15_4xoq1")
 
 [node name="Dig1" type="Label3D" parent="CodeHandler" unique_id=1877899712]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.4719644, -1.7338946)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -1.9705396)
 texture_filter = 0
-modulate = Color(0.939356, 0, 0.2299164, 1)
 text = "0"
 font = ExtResource("16_26qdf")
 font_size = 366
@@ -203,9 +202,8 @@ horizontal_alignment = 0
 uppercase = true
 
 [node name="Dig2" type="Label3D" parent="CodeHandler" unique_id=2052069417]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.4719644, -0.5294965)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -0.6705396)
 texture_filter = 0
-modulate = Color(0.939356, 0, 0.2299164, 1)
 text = "0"
 font = ExtResource("16_26qdf")
 font_size = 366
@@ -213,9 +211,8 @@ horizontal_alignment = 0
 uppercase = true
 
 [node name="Dig3" type="Label3D" parent="CodeHandler" unique_id=151835913]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.44747, 0.9049354)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.447, 0.6294604)
 texture_filter = 0
-modulate = Color(0.939356, 0, 0.2299164, 1)
 text = "0"
 font = ExtResource("16_26qdf")
 font_size = 366
@@ -223,9 +220,8 @@ horizontal_alignment = 0
 uppercase = true
 
 [node name="Dig4" type="Label3D" parent="CodeHandler" unique_id=1163272722]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.4577589, 2.1238387)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.458, 1.9294605)
 texture_filter = 0
-modulate = Color(0.939356, 0, 0.2299164, 1)
 text = "0"
 font = ExtResource("16_26qdf")
 font_size = 366
@@ -233,7 +229,7 @@ horizontal_alignment = 0
 uppercase = true
 
 [node name="Keypad" type="Sprite3D" parent="CodeHandler" unique_id=1711950845]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.5477176, -3.079, 0.67393386)
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.5477176, -3.079, 0.45339423)
 pixel_size = 0.005
 shaded = true
 texture_filter = 0
