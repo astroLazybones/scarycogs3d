@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="4_lygdb"]
 [ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="5_6iwk6"]
 [ext_resource type="Script" uid="uid://cff3r75t5m12h" path="res://scenes/cog.gd" id="5_ut7mc"]
+[ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="6_q8bdl"]
+[ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="7_0gmcu"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="7_8h30a"]
 [ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="10_b5ryx"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="11_3q5rq"]
@@ -73,9 +75,15 @@ texture = ExtResource("3_ut7mc")
 
 [node name="WestWall" type="Sprite3D" parent="." unique_id=69529741]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 0)
+flip_h = true
 shaded = true
 texture_filter = 0
-texture = ExtResource("3_ut7mc")
+texture = ExtResource("6_q8bdl")
+
+[node name="Door" type="Sprite3D" parent="WestWall" unique_id=554734815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4986615, -1.9245155, 0.10678768)
+shaded = true
+texture = ExtResource("7_0gmcu")
 
 [node name="EastWall" type="Sprite3D" parent="." unique_id=905174131]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
