@@ -7,6 +7,7 @@ var setbut = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Input.set_custom_mouse_cursor(null)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
@@ -24,7 +25,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Clicky"):
 		if playbut:
 			fadeout = true
+			$Tick.play()
 		if setbut:
+			$Tick.play()
 			fadeout = true
 
 # i did this as a work around to a problem that occured during using a the input signal for the buttons
@@ -41,4 +44,4 @@ func _on_settings_mouse_entered() -> void:
 	setbut = true
 
 func _on_settings_mouse_exited() -> void:
-	setbut = true
+	setbut = false

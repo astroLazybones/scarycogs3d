@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b4y06lhgonywg" path="res://assets/used/images/playbutton.png" id="3_dfj8j"]
 [ext_resource type="Texture2D" uid="uid://vgu4npblj5s" path="res://assets/used/images/settings.png" id="4_8k5og"]
 [ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="5_4l16e"]
+[ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="6_85feu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -56,6 +57,11 @@ environment = SubResource("Environment_8k5og")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29412246)
 modulate = Color(0, 0, 0, 0)
 texture = ExtResource("5_4l16e")
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=483194190]
+stream = ExtResource("6_85feu")
+pitch_scale = 3.0
+max_polyphony = 2
 
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]
