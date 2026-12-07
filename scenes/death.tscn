@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dvfqym3o7gy3r"]
+
+[ext_resource type="AudioStream" uid="uid://bnfe7wcr3vo65" path="res://assets/used/sounds/earpierceingmonitor.wav" id="1_0hhgj"]
+[ext_resource type="Script" uid="uid://bcjbgpru7ebae" path="res://scenes/death.gd" id="1_w8wr1"]
+
+[node name="Node2D" type="Node2D" unique_id=1426444807]
+script = ExtResource("1_w8wr1")
+
+[node name="bg" type="ColorRect" parent="." unique_id=651437299]
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 651.0
+offset_bottom = 491.0
+color = Color(0, 0, 0, 1)
+
+[node name="ouch" type="AudioStreamPlayer2D" parent="." unique_id=2125377003]
+stream = ExtResource("1_0hhgj")
+autoplay = true
+
+[node name="line" type="ColorRect" parent="." unique_id=863838503]
+z_index = 1
+offset_left = -1.0
+offset_top = 237.0
+offset_right = 666.0
+offset_bottom = 238.0
+color = Color(0.17579392, 0.73775977, 0, 1)
