@@ -18,7 +18,7 @@ texture_filter = 1
 script = ExtResource("1_1dggd")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=867407935]
-modulate = Color(0, 0.39999986, 1, 1)
+modulate = Color(0.9947588, 0.027333982, 0.3141371, 1)
 z_index = -3
 position = Vector2(307, 192)
 texture = ExtResource("2_j1j16")
