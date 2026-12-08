@@ -1,7 +1,6 @@
-## Scary Cogs 3D
+## SCARY VALVE 3D
 
-man these cogs give me the chills
-(its actually a valve and theres only 1 (as of now))
+cant believe this used to be called scary cogs 3d
 
 .fur files are furnace tracker project files
 
