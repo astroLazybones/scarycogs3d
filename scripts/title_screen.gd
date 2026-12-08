@@ -13,15 +13,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$Title.rotation.z = cos(deg_to_rad(threesixty*90))/5 - 0.13
+	$Camera3D/Title.rotation.z = cos(deg_to_rad(threesixty*90))/5 - 0.13
 	threesixty = (threesixty + delta)
 	if fadeout:
-		$Fade.modulate = $Fade.modulate + Color(0,0,0,delta) 
-	if $Fade.modulate[3] >= 1:
-		if playbut:
+		$Camera3D/Fade.modulate = $Camera3D/Fade.modulate + Color(0,0,0,delta) 
+	if $Camera3D/Fade.modulate[3] >= 1:
 			get_tree().change_scene_to_file("res://scenes/Room.tscn")
-		else:
-			get_tree().change_scene_to_file("res://scenes/Settings.tscn")
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Clicky"):
@@ -29,8 +26,7 @@ func _input(event: InputEvent) -> void:
 			fadeout = true
 			$Tick.play()
 		if setbut && !fadeout:
-			$Tick.play()
-			fadeout = true
+			get_tree().change_scene_to_file("res://scenes/Settings.tscn")
 
 # i did this as a work around to a problem that occured during using a the input signal for the buttons
 # buuuuuut it didnt fix it and once i actually fixed it i didnt bother putting this back

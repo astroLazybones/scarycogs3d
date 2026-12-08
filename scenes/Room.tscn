@@ -45,11 +45,11 @@ adjustment_enabled = true
 height = 0.42138672
 radius = 0.625
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60boe"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tem4x"]
 albedo_color = Color(0, 0, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_xihw3"]
-material = SubResource("StandardMaterial3D_60boe")
+material = SubResource("StandardMaterial3D_tem4x")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_60boe"]
 

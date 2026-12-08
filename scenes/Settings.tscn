@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://4m31ju18t1mt" path="res://assets/used/images/tick.png" id="3_j1j16"]
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="4_slqrs"]
 [ext_resource type="Texture2D" uid="uid://xgta173ad0t6" path="res://assets/used/images/exit.png" id="5_8e7v8"]
+[ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="7_slqrs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
 size = Vector2(127, 127)
@@ -88,6 +89,10 @@ z_index = 1
 texture_filter = 1
 position = Vector2(22, -11)
 texture = ExtResource("3_j1j16")
+
+[node name="Tick" type="AudioStreamPlayer2D" parent="." unique_id=1789892079]
+stream = ExtResource("7_slqrs")
+pitch_scale = 3.0
 
 [connection signal="input_event" from="Exit" to="." method="_on_exit_input_event"]
 [connection signal="input_event" from="Fullscreen" to="." method="_on_fullscreen_input_event"]
