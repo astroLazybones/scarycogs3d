@@ -26,6 +26,7 @@ size = Vector3(1.4, 0.6, 0.1)
 size = Vector3(2.85, 1.4, 0.12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v0xar"]
+size = Vector3(1.1814117, 1.1073608, 0.053230286)
 
 [sub_resource type="Environment" id="Environment_l7b4h"]
 fog_enabled = true
@@ -98,6 +99,7 @@ texture = ExtResource("5_4l16e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6097069, -1.8978498, -1.8142366)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Quit" unique_id=2140208879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036643982, 0.037017822, 0.0030021667)
 shape = SubResource("BoxShape3D_v0xar")
 
 [node name="Buttonart" type="Sprite3D" parent="Camera3D/Quit" unique_id=1717103906]
