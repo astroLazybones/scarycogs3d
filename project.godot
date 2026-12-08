@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=640
 window/size/viewport_height=480
+window/size/enable_toggle_fullscreen_shortcut=false
 window/stretch/mode="canvas_items"
 
 [gui]
