@@ -10,7 +10,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if fadeout == true:
+	if fadeout:
 		$Fade.color = $Fade.color + Color(0,0,0,delta) 
 	if $Fade.color[3] >= 1:
 		get_tree().change_scene_to_file("res://scenes/TitleScreen.tscn")

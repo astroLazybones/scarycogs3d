@@ -15,7 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	$Title.rotation.z = cos(deg_to_rad(threesixty*90))/5 - 0.13
 	threesixty = (threesixty + delta)
-	if fadeout == true:
+	if fadeout:
 		$Fade.modulate = $Fade.modulate + Color(0,0,0,delta) 
 	if $Fade.modulate[3] >= 1:
 		get_tree().change_scene_to_file("res://scenes/Room.tscn")
@@ -35,13 +35,17 @@ func _input(event: InputEvent) -> void:
 # and i still probably wont unless something happens
 
 func _on_play_mouse_entered() -> void:
-	playbut = true
+	if !fadeout:
+		playbut = true
 
 func _on_play_mouse_exited() -> void:
-	playbut = false
+	if !fadeout:
+		playbut = false
 
 func _on_settings_mouse_entered() -> void:
-	setbut = true
+	if !fadeout:
+		setbut = true
 
 func _on_settings_mouse_exited() -> void:
-	setbut = false
+	if !fadeout:
+		setbut = false

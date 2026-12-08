@@ -16,7 +16,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		Input.set_custom_mouse_cursor(clicking, 0,Vector2(19,19))
-	elif shapeee == 1:
+	elif shapeee == 1 || $CodeHandler/SpareCursorHandle.position.x == 1:
 		Input.set_custom_mouse_cursor(hover, 0,Vector2(19,19))
 	else:
 		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))

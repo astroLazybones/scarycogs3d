@@ -1,5 +1,7 @@
 extends Node
 
+# tf do i do about the cursor
+
 var curdig = 0
 var digs = []
 var cl = []
