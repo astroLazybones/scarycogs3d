@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byj22m2e6urn1" path="res://scripts/settings.gd" id="1_1dggd"]
 [ext_resource type="Texture2D" uid="uid://vgu4npblj5s" path="res://assets/used/images/settings.png" id="2_8e7v8"]
+[ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="2_j1j16"]
 [ext_resource type="Texture2D" uid="uid://4m31ju18t1mt" path="res://assets/used/images/tick.png" id="3_j1j16"]
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="4_slqrs"]
 [ext_resource type="Texture2D" uid="uid://xgta173ad0t6" path="res://assets/used/images/exit.png" id="5_8e7v8"]
@@ -16,18 +17,17 @@ size = Vector2(42.99919, 37.307434)
 texture_filter = 1
 script = ExtResource("1_1dggd")
 
+[node name="BG" type="Sprite2D" parent="." unique_id=867407935]
+modulate = Color(0, 0.39999986, 1, 1)
+z_index = -3
+position = Vector2(307, 192)
+texture = ExtResource("2_j1j16")
+
 [node name="Titley" type="Sprite2D" parent="." unique_id=494949311]
 z_index = 3
 texture_filter = 1
 position = Vector2(315, 62)
 texture = ExtResource("2_8e7v8")
-
-[node name="BG" type="ColorRect" parent="." unique_id=1413918603]
-offset_left = -3.0
-offset_top = -2.0
-offset_right = 649.0
-offset_bottom = 490.0
-color = Color(0, 0, 0.078431375, 1)
 
 [node name="Exit" type="StaticBody2D" parent="." unique_id=2060267166]
 position = Vector2(66, 75)
@@ -47,26 +47,14 @@ position = Vector2(320, 240)
 
 [node name="Fullscreen" type="StaticBody2D" parent="." unique_id=1813492025]
 disable_mode = 2
+input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fullscreen" unique_id=1092915698]
 z_index = 12
-position = Vector2(393, 248)
+position = Vector2(392, 247.00003)
 rotation = -3.1415925
 scale = Vector2(0.97676224, 1.1257809)
 shape = SubResource("RectangleShape2D_0hol4")
-
-[node name="ColorRect" type="ColorRect" parent="Fullscreen" unique_id=53486870]
-z_index = 2
-offset_left = 373.0
-offset_top = 228.0
-offset_right = 413.0
-offset_bottom = 268.0
-
-[node name="Sprite2D" type="Sprite2D" parent="Fullscreen/ColorRect" unique_id=2056231431]
-z_index = 1
-texture_filter = 1
-position = Vector2(21, -12)
-texture = ExtResource("3_j1j16")
 
 [node name="Label" type="Label" parent="Fullscreen" unique_id=160132796]
 z_index = 2
@@ -80,10 +68,26 @@ text = "Fullscreen"
 
 [node name="Border" type="ColorRect" parent="Fullscreen" unique_id=828534938]
 z_index = 1
-offset_left = 372.0
-offset_top = 227.0
-offset_right = 414.0
-offset_bottom = 269.0
+offset_left = 371.0
+offset_top = 226.0
+offset_right = 413.0
+offset_bottom = 268.0
+mouse_filter = 2
 color = Color(0.16924527, 0.1692453, 0.16924527, 1)
 
+[node name="BoxBox" type="ColorRect" parent="Fullscreen" unique_id=319570041]
+z_index = 1
+offset_left = 372.0
+offset_top = 227.0
+offset_right = 412.0
+offset_bottom = 267.0
+mouse_filter = 2
+
+[node name="Tick" type="Sprite2D" parent="Fullscreen/BoxBox" unique_id=2056231431]
+z_index = 1
+texture_filter = 1
+position = Vector2(22, -11)
+texture = ExtResource("3_j1j16")
+
 [connection signal="input_event" from="Exit" to="." method="_on_exit_input_event"]
+[connection signal="input_event" from="Fullscreen" to="." method="_on_fullscreen_input_event"]
