@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="6_q8bdl"]
 [ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="7_0gmcu"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="7_8h30a"]
+[ext_resource type="AudioStream" uid="uid://b5ayreijrdtxt" path="res://assets/used/sounds/doorwontopen.wav" id="8_ulxba"]
+[ext_resource type="AudioStream" uid="uid://dddhi2fbxyoeg" path="res://assets/used/sounds/doorcorrect.wav" id="9_tem4x"]
 [ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="10_b5ryx"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="11_3q5rq"]
 [ext_resource type="Script" uid="uid://c4ik40goggcwe" path="res://scripts/goop.gd" id="14_rqwvl"]
@@ -28,6 +30,9 @@ format = 3
 loop_mode = 1
 loop_end = 44100
 stereo = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lgm7b"]
+size = Vector3(3.4657593, 6.011608, 0.14831543)
 
 [sub_resource type="Environment" id="Environment_88gup"]
 fog_enabled = true
@@ -125,6 +130,19 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("7_0gmcu")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="WestWall/Door" unique_id=530392491]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall/Door/StaticBody3D" unique_id=67154941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019622803, -0.03116417, -0.0413208)
+shape = SubResource("BoxShape3D_lgm7b")
+
+[node name="TechnicallyHandleRattle" type="AudioStreamPlayer3D" parent="WestWall/Door/StaticBody3D" unique_id=1166127722]
+stream = ExtResource("8_ulxba")
+pitch_scale = 0.81
+
+[node name="DoorOpen" type="AudioStreamPlayer3D" parent="WestWall/Door/StaticBody3D" unique_id=1548487740]
+stream = ExtResource("9_tem4x")
+
 [node name="EastWall" type="Sprite3D" parent="." unique_id=905174131]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
 shaded = true
@@ -143,9 +161,9 @@ current = true
 fov = 90.0
 script = ExtResource("4_8h30a")
 
-[node name="Fadein" type="Sprite3D" parent="Player" unique_id=2017679715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.36281133)
+[node name="Fadein" type="Sprite2D" parent="Player" unique_id=1307242481]
 modulate = Color(0, 0, 0, 1)
+position = Vector2(320, 209)
 texture = ExtResource("2_6iwk6")
 
 [node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=2095454398]
@@ -333,6 +351,7 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("2_6iwk6")
 
+[connection signal="input_event" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Cog" to="." method="_cog_input_event"]
 [connection signal="mouse_entered" from="Cog" to="." method="_cog_mouse_entered"]
 [connection signal="mouse_exited" from="Cog" to="." method="_cog_mouse_exited"]
