@@ -14,7 +14,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$Camera3D/Title.rotation.z = cos(deg_to_rad(threesixty*90))/5 - 0.13
+	$Camera3D/Title.rotation.z = cos(deg_to_rad(threesixty*90))/5
 	threesixty = (threesixty + delta)
 	if fadeout:
 		$Camera3D/Fade.modulate = $Camera3D/Fade.modulate + Color(0,0,0,delta) 
