@@ -17,8 +17,8 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if !Input.is_action_pressed("LockVision"):
 		if event is InputEventMouseMotion:
-			self.rotation.y = self.rotation.y + event.relative.x/-500
-			self.rotation.x = max(min(self.rotation.x + event.relative.y/-500, deg_to_rad(85)), deg_to_rad(-85))
+			self.rotation.y = self.rotation.y + event.relative.x/-450
+			self.rotation.x = max(min(self.rotation.x + event.relative.y/-450, deg_to_rad(85)), deg_to_rad(-85))
 
 	if event.is_action_pressed("Zoomin"):
 		self.fov = max(self.fov -10, 50)
