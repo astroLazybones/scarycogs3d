@@ -4,6 +4,7 @@ var threesixty = 0
 var fadeout = false
 var playbut = false
 var setbut = false
+var quit = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,6 +19,9 @@ func _process(delta: float) -> void:
 	if fadeout:
 		$Camera3D/Fade.modulate = $Camera3D/Fade.modulate + Color(0,0,0,delta) 
 	if $Camera3D/Fade.modulate[3] >= 1:
+		if quit:
+			get_tree().quit()
+		else:
 			get_tree().change_scene_to_file("res://scenes/Room.tscn")
 
 func _input(event: InputEvent) -> void:
@@ -47,3 +51,9 @@ func _on_settings_mouse_entered() -> void:
 func _on_settings_mouse_exited() -> void:
 	if !fadeout:
 		setbut = false
+
+
+func _on_quit_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && !fadeout:
+		quit = true
+		fadeout = true

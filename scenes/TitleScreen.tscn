@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="5_4l16e"]
 [ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="6_85feu"]
 [ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="6_l7b4h"]
+[ext_resource type="Texture2D" uid="uid://c3bnwpo5jptow" path="res://assets/used/images/quit.png" id="7_1bmgf"]
 [ext_resource type="Texture2D" uid="uid://bwo588as2nd1h" path="res://assets/used/images/ventwall.png" id="8_3mdse"]
 [ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="9_f48o8"]
 [ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="10_1bmgf"]
@@ -21,6 +22,8 @@ size = Vector3(1.4, 0.6, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4l16e"]
 size = Vector3(2.85, 1.4, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0xar"]
 
 [sub_resource type="Environment" id="Environment_l7b4h"]
 fog_enabled = true
@@ -75,6 +78,16 @@ texture = ExtResource("1_qyuap")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29412246)
 modulate = Color(0, 0, 0, 0)
 texture = ExtResource("5_4l16e")
+
+[node name="Quit" type="StaticBody3D" parent="Camera3D" unique_id=1390369103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5147471, -1.738354, -2.4175677)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Quit" unique_id=2140208879]
+shape = SubResource("BoxShape3D_v0xar")
+
+[node name="Buttonart" type="Sprite3D" parent="Camera3D/Quit" unique_id=1717103906]
+texture_filter = 0
+texture = ExtResource("7_1bmgf")
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=483194190]
 stream = ExtResource("6_85feu")
@@ -170,3 +183,4 @@ texture = ExtResource("14_3mdse")
 [connection signal="input_event" from="Camera3D/Play" to="." method="_on_play_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Play" to="." method="_on_play_mouse_entered"]
 [connection signal="mouse_exited" from="Camera3D/Play" to="." method="_on_play_mouse_exited"]
+[connection signal="input_event" from="Camera3D/Quit" to="." method="_on_quit_input_event"]
