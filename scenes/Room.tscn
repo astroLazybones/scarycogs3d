@@ -56,19 +56,19 @@ material = SubResource("StandardMaterial3D_tem4x")
 [sub_resource type="BoxShape3D" id="BoxShape3D_100yv"]
 size = Vector3(0.04437256, 0.19921875, 0.45996094)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mkbn"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s4iwo"]
 albedo_color = Color(0, 1, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_lygdb"]
-material = SubResource("StandardMaterial3D_0mkbn")
+material = SubResource("StandardMaterial3D_s4iwo")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ulxba"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26qdf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v8fim"]
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_582ws"]
-material = SubResource("StandardMaterial3D_26qdf")
+material = SubResource("StandardMaterial3D_v8fim")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tem4x"]
 

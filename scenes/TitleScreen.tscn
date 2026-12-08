@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="13_3mdse"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="14_3mdse"]
 [ext_resource type="Script" uid="uid://1tiy7m7ffudi" path="res://scripts/titlecog.gd" id="14_f48o8"]
+[ext_resource type="Texture2D" uid="uid://c7602rufaxuvn" path="res://assets/used/images/numble/digits.png" id="17_v0xar"]
+[ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="18_vq22d"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -38,15 +40,27 @@ albedo_color = Color(0, 0, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_2ktle"]
 material = SubResource("StandardMaterial3D_60boe")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mkbn"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vq22d"]
+material = SubResource("StandardMaterial3D_0mkbn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26qdf"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q7lne"]
+material = SubResource("StandardMaterial3D_26qdf")
+
 [node name="TitleScreen" type="Node3D" unique_id=1447735531]
 script = ExtResource("1_ch40n")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1035207472]
-fov = 90.5
+fov = 106.2
 script = ExtResource("3_3mdse")
 
 [node name="Settings" type="StaticBody3D" parent="Camera3D" unique_id=304275146]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.45, -1.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3474257, 1.2905042, -1.1966689)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Settings" unique_id=2109232442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, -0.021, 0.03)
@@ -57,7 +71,7 @@ texture_filter = 0
 texture = ExtResource("4_8k5og")
 
 [node name="Play" type="StaticBody3D" parent="Camera3D" unique_id=1288049261]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4527266, -1.4192331, -2.5281365)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6892378, -1.5787289, -1.9248054)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Play" unique_id=1984028676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22535408, -0.21166992, 0.09636426)
@@ -69,8 +83,9 @@ texture_filter = 0
 texture = ExtResource("3_dfj8j")
 
 [node name="Title" type="Sprite3D" parent="Camera3D" unique_id=1608596495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1293373, 1.7107456, -2.914499)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3319116, 1.8612034, -2.311168)
 offset = Vector2(50, 0)
+no_depth_test = true
 texture_filter = 0
 texture = ExtResource("1_qyuap")
 
@@ -80,7 +95,7 @@ modulate = Color(0, 0, 0, 0)
 texture = ExtResource("5_4l16e")
 
 [node name="Quit" type="StaticBody3D" parent="Camera3D" unique_id=1390369103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5147471, -1.738354, -2.4175677)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6097069, -1.8978498, -1.8142366)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Quit" unique_id=2140208879]
 shape = SubResource("BoxShape3D_v0xar")
@@ -176,6 +191,86 @@ offset = Vector2(4, 0)
 shaded = true
 texture_filter = 0
 texture = ExtResource("14_3mdse")
+
+[node name="Submit" type="StaticBody3D" parent="." unique_id=267877496]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.7402072, -2.2991085, 4.8515)
+
+[node name="Button" type="MeshInstance3D" parent="Submit" unique_id=659544994]
+transform = Transform3D(0.9999993, 0, 0, 0, 1, 0, 0, 0, 0.9999993, 0, 0, 0)
+mesh = SubResource("BoxMesh_vq22d")
+
+[node name="Clear" type="StaticBody3D" parent="." unique_id=558555056]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 3.7402072, -3.85, 4.8515)
+
+[node name="Button" type="MeshInstance3D" parent="Clear" unique_id=1752470476]
+mesh = SubResource("BoxMesh_q7lne")
+
+[node name="Keypad" type="Sprite3D" parent="." unique_id=1493721694]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.5477176, -3.079, 0.45339423)
+pixel_size = 0.005
+shaded = true
+texture_filter = 0
+texture = ExtResource("17_v0xar")
+
+[node name="Uno" type="StaticBody3D" parent="Keypad" unique_id=2115585929]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.9578834, 0, 0)
+
+[node name="Dos" type="StaticBody3D" parent="Keypad" unique_id=1824712554]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.46616226, 0, 0)
+
+[node name="Tres" type="StaticBody3D" parent="Keypad" unique_id=1645281097]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.8861115, 0, 0)
+
+[node name="Quatro" type="StaticBody3D" parent="Keypad" unique_id=1827272445]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.0527892, 0, -2.3841858e-07)
+
+[node name="Back" type="Sprite3D" parent="." unique_id=506873094]
+transform = Transform3D(-6.556708e-08, 0, -1, 0, 1, 0, 1.5, 0, -4.371139e-08, 4.376747, -2.0905187, 0.78044546)
+modulate = Color(0, 0, 0, 1)
+pixel_size = 0.005
+shaded = true
+texture_filter = 0
+texture = ExtResource("5_4l16e")
+
+[node name="Dig1" type="Label3D" parent="." unique_id=1780754618]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -1.9705396)
+shaded = true
+texture_filter = 0
+text = "0"
+font = ExtResource("18_vq22d")
+font_size = 366
+horizontal_alignment = 0
+uppercase = true
+
+[node name="Dig2" type="Label3D" parent="." unique_id=742577630]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -0.6705396)
+shaded = true
+texture_filter = 0
+text = "0"
+font = ExtResource("18_vq22d")
+font_size = 366
+horizontal_alignment = 0
+uppercase = true
+
+[node name="Dig3" type="Label3D" parent="." unique_id=95165768]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.447, 0.6294604)
+shaded = true
+texture_filter = 0
+text = "0"
+font = ExtResource("18_vq22d")
+font_size = 366
+horizontal_alignment = 0
+uppercase = true
+
+[node name="Dig4" type="Label3D" parent="." unique_id=73244910]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.458, 1.9294605)
+shaded = true
+texture_filter = 0
+text = "0"
+font = ExtResource("18_vq22d")
+font_size = 366
+horizontal_alignment = 0
+uppercase = true
 
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]

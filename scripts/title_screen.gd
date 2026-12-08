@@ -52,7 +52,6 @@ func _on_settings_mouse_exited() -> void:
 	if !fadeout:
 		setbut = false
 
-
 func _on_quit_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && !fadeout:
 		quit = true
