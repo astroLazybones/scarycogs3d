@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 			$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.001, 0.80)
 			fogchance = 0
 			if $ZaWarudo.environment.fog_light_energy >= 0.795:
-				get_tree().change_scene_to_file("res://scenes/death.tscn")
+				get_tree().change_scene_to_file("res://scenes/Death.tscn")
 		elif randi_range(1+fogchance,5000) >= 5000 && fogchance >= 0:
 			$Fog.playing = true
 		else:

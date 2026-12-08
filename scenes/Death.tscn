@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvfqym3o7gy3r"]
 
 [ext_resource type="AudioStream" uid="uid://bnfe7wcr3vo65" path="res://assets/used/sounds/earpierceingmonitor.wav" id="1_0hhgj"]
-[ext_resource type="Script" uid="uid://bcjbgpru7ebae" path="res://scenes/death.gd" id="1_w8wr1"]
+[ext_resource type="Script" uid="uid://bcjbgpru7ebae" path="res://scripts/death.gd" id="1_w8wr1"]
 
 [node name="Node2D" type="Node2D" unique_id=1426444807]
 script = ExtResource("1_w8wr1")

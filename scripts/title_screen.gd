@@ -18,8 +18,10 @@ func _process(delta: float) -> void:
 	if fadeout:
 		$Fade.modulate = $Fade.modulate + Color(0,0,0,delta) 
 	if $Fade.modulate[3] >= 1:
-		get_tree().change_scene_to_file("res://scenes/Room.tscn")
-
+		if playbut:
+			get_tree().change_scene_to_file("res://scenes/Room.tscn")
+		else:
+			get_tree().change_scene_to_file("res://scenes/Settings.tscn")
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Clicky"):
