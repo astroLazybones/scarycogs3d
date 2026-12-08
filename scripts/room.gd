@@ -6,7 +6,7 @@ var hover = preload("res://assets/used/images/crosshairhov.png")
 var shapeee = 0
 var cogg = false
 var vb = false
-var fogchance = 0
+var fogchance = -600
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,11 +15,11 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		Input.set_custom_mouse_cursor(clicking, 0,Vector2(19,19))
+		Input.set_custom_mouse_cursor(clicking, 0, Vector2(19,19))
 	elif shapeee == 1 || $CodeHandler/SpareCursorHandle.position.x == 1:
-		Input.set_custom_mouse_cursor(hover, 0,Vector2(19,19))
+		Input.set_custom_mouse_cursor(hover, 0, Vector2(19,19))
 	else:
-		Input.set_custom_mouse_cursor(regular, 0,Vector2(19,19))
+		Input.set_custom_mouse_cursor(regular, 0, Vector2(19,19))
 
 # tha cog	
 
@@ -63,17 +63,17 @@ func _physics_process(delta: float) -> void:
 		$VentButton.position.z = 5.4
 	elif !Input.is_action_pressed("Clicky") || !vb:
 		$VentButton.position.z = 5
-	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && cogg == true:
+	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && cogg:
 		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -1.8, -180.0)
 	if $SouthWall/Fan/FanSound.playing:
 		$SouthWall/Fan.rotate_z(-0.2)
 		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.0005, 0.0)
 		$Fog.playing = false
 		fogchance = max(fogchance - 2, -600.0)
+		$Cog.rotate_z(0.015)
 	else:
 		if $Fog.playing:
 			$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.001, 0.80)
-			print($ZaWarudo.environment.fog_light_energy)
 			fogchance = 0
 			if $ZaWarudo.environment.fog_light_energy >= 0.795:
 				get_tree().change_scene_to_file("res://scenes/death.tscn")
