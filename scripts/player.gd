@@ -7,6 +7,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if $Fadein.modulate[3] > 0:
+		$Fadein.modulate[3] = $Fadein.modulate[3] - (delta/8)
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 	else:

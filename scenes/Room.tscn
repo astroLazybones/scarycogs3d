@@ -36,7 +36,7 @@ fog_light_energy = 0.0
 adjustment_enabled = true
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ey61u"]
-height = 1.25
+height = 0.42138672
 radius = 0.625
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60boe"]
@@ -45,13 +45,10 @@ albedo_color = Color(0, 0, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_xihw3"]
 material = SubResource("StandardMaterial3D_60boe")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ey61u"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_60boe"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_100yv"]
 size = Vector3(0.04437256, 0.19921875, 0.45996094)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_582ws"]
-size = Vector3(0.85437036, 0.9614868, 0.070505045)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mkbn"]
 albedo_color = Color(0, 1, 0, 1)
@@ -59,11 +56,27 @@ albedo_color = Color(0, 1, 0, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_lygdb"]
 material = SubResource("StandardMaterial3D_0mkbn")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ulxba"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26qdf"]
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_582ws"]
 material = SubResource("StandardMaterial3D_26qdf")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tem4x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s4iwo"]
+size = Vector3(1.047699, 1.0281525, 0.067871094)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8fim"]
+size = Vector3(1.0512695, 0.97766113, 0.05834961)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lsn0u"]
+size = Vector3(0.82458496, 1.0234222, 0.06015396)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mweuj"]
+size = Vector3(0.8831787, 1.0361328, 0.07577515)
 
 [node name="Node3D" type="Node3D" unique_id=343273922]
 script = ExtResource("1_tnfip")
@@ -130,6 +143,11 @@ current = true
 fov = 90.0
 script = ExtResource("4_8h30a")
 
+[node name="Fadein" type="Sprite3D" parent="Player" unique_id=2017679715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.36281133)
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("2_6iwk6")
+
 [node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=2095454398]
 environment = SubResource("Environment_88gup")
 
@@ -138,7 +156,7 @@ transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 1
 script = ExtResource("5_ut7mc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cog" unique_id=1112837032]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.8334024e-08, -0.4194336)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.005126953)
 shape = SubResource("CylinderShape3D_ey61u")
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="Cog" unique_id=1101786254]
@@ -163,8 +181,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 3.75, 5)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="VentButton" unique_id=997361346]
 mesh = SubResource("BoxMesh_xihw3")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VentButton" unique_id=1699917825]
-shape = SubResource("BoxShape3D_ey61u")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VentButton" unique_id=930676336]
+shape = SubResource("BoxShape3D_60boe")
 
 [node name="Fog" type="AudioStreamPlayer3D" parent="." unique_id=984748193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9285667, 0)
@@ -199,22 +217,21 @@ pitch_scale = 6.4
 [node name="Submit" type="StaticBody3D" parent="." unique_id=1700256834]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.7402072, -2.2991085, 4.8515)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Submit" unique_id=2066368532]
-transform = Transform3D(1, 0, 9.592327e-14, 0, 1, 0, -9.592327e-14, 0, 1, 0, 0, 0)
-shape = SubResource("BoxShape3D_582ws")
-
 [node name="Button" type="MeshInstance3D" parent="Submit" unique_id=1083729106]
 transform = Transform3D(0.9999993, 0, 0, 0, 1, 0, 0, 0, 0.9999993, 0, 0, 0)
 mesh = SubResource("BoxMesh_lygdb")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Submit" unique_id=1991270785]
+shape = SubResource("BoxShape3D_ulxba")
+
 [node name="Clear" type="StaticBody3D" parent="." unique_id=1409216808]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 3.7402072, -3.85, 4.8515)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Clear" unique_id=512125967]
-shape = SubResource("BoxShape3D_582ws")
-
 [node name="Button" type="MeshInstance3D" parent="Clear" unique_id=1137984735]
 mesh = SubResource("BoxMesh_582ws")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Clear" unique_id=2139066275]
+shape = SubResource("BoxShape3D_tem4x")
 
 [node name="CodeHandler" type="Node" parent="." unique_id=1964522683]
 script = ExtResource("15_4xoq1")
@@ -271,30 +288,30 @@ max_polyphony = 2
 [node name="Uno" type="StaticBody3D" parent="CodeHandler/Keypad" unique_id=156415934]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.9578834, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Uno" unique_id=1675508417]
-transform = Transform3D(1, 0, 1.1688428e-12, 0, 1, 0, -1.1688428e-12, 0, 1, 0.08292174, -0.00894165, -0.024747133)
-shape = SubResource("BoxShape3D_582ws")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Uno" unique_id=173659888]
+transform = Transform3D(1, 0, 1.1617374e-12, 0, 1, 0, -1.1617374e-12, 0, 1, 0.07188678, -0.02167511, -0.0024414063)
+shape = SubResource("BoxShape3D_s4iwo")
 
 [node name="Dos" type="StaticBody3D" parent="CodeHandler/Keypad" unique_id=1196377100]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.46616226, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Dos" unique_id=1558477971]
-transform = Transform3D(1, 0, 1.1901591e-12, 0, 1, 0, -1.1901591e-12, 0, 1, -0.039794903, 0, -0.03439355)
-shape = SubResource("BoxShape3D_582ws")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Dos" unique_id=1536218572]
+transform = Transform3D(1, 0, 1.1901591e-12, 0, 1, 0, -1.1901591e-12, 0, 1, -0.025634762, -0.011169434, 0.0064697266)
+shape = SubResource("BoxShape3D_v8fim")
 
 [node name="Tres" type="StaticBody3D" parent="CodeHandler/Keypad" unique_id=806757219]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.8861115, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Tres" unique_id=1814111720]
-transform = Transform3D(1, 0, 1.836753e-12, 0, 1, 0, -1.836753e-12, 0, 1, -0.007223487, 0, -0.060999155)
-shape = SubResource("BoxShape3D_582ws")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Tres" unique_id=3869576]
+transform = Transform3D(1, 0, 1.4281909e-12, 0, 1, 0, -1.4281909e-12, 0, 1, -0.02960205, -0.023536682, -0.001707077)
+shape = SubResource("BoxShape3D_lsn0u")
 
 [node name="Quatro" type="StaticBody3D" parent="CodeHandler/Keypad" unique_id=1526732490]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.0527892, 0, -2.3841858e-07)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Quatro" unique_id=682003424]
-transform = Transform3D(1, 0, 6.8567374e-13, 0, 1, 0, -6.8567374e-13, 0, 1, -0.05480957, 0, -0.029494286)
-shape = SubResource("BoxShape3D_582ws")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CodeHandler/Keypad/Quatro" unique_id=225294374]
+transform = Transform3D(1, 0, 8.7396756e-13, 0, 1, 0, -8.7396756e-13, 0, 1, -0.0491333, -0.021972656, -0.021011353)
+shape = SubResource("BoxShape3D_mweuj")
 
 [node name="Wrong" type="AudioStreamPlayer3D" parent="CodeHandler/Keypad" unique_id=2015837094]
 stream = ExtResource("17_xihw3")

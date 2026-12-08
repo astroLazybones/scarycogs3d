@@ -5,7 +5,7 @@ var clicking = preload("res://assets/used/images/crosshair45.png")
 var hover = preload("res://assets/used/images/crosshairhov.png")
 var shapeee = 0
 var cogg = false
-var buttonsink = false
+var vb = false
 var fogchance = 0
 
 # Called when the node enters the scene tree for the first time.
@@ -48,21 +48,20 @@ func _on_vent_button_input_event(camera: Node, event: InputEvent, event_position
 		$SouthWall/Fan/FanSound.playing = !$SouthWall/Fan/FanSound.playing
 
 func _on_vent_button_mouse_entered() -> void:
+	vb = true
 	shapeee = 1
-	if !Input.is_action_pressed("Clicky"):
-		buttonsink = true
 
 func _on_vent_button_mouse_exited() -> void:
+	vb = false
 	shapeee = 2
-	buttonsink = false
 
 
 # now all at once (sounded like a cool comment) (probably a bad idea to do this in 1 node though idk)
 
 func _physics_process(delta: float) -> void:
-	if buttonsink && Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision"):
+	if Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision") && vb:
 		$VentButton.position.z = 5.4
-	else:
+	elif !Input.is_action_pressed("Clicky") || !vb:
 		$VentButton.position.z = 5
 	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && cogg == true:
 		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -1.8, -180.0)
