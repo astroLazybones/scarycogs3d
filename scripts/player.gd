@@ -15,12 +15,11 @@ func _process(delta: float) -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	if !Input.is_action_pressed("LockVision"):
 		if event is InputEventMouseMotion:
 			self.rotation.y = self.rotation.y + event.relative.x/-500
 			self.rotation.x = max(min(self.rotation.x + event.relative.y/-500, deg_to_rad(85)), deg_to_rad(-85))
-		elif event.is_action_pressed("Clicky"):
-			Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
+
 	if event.is_action_pressed("Zoomin"):
 		self.fov = max(self.fov -10, 50)
 	elif event.is_action_pressed("Zoomout"):
