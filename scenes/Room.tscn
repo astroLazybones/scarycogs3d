@@ -36,8 +36,9 @@ size = Vector3(3.4657593, 6.011608, 0.14831543)
 
 [sub_resource type="Environment" id="Environment_88gup"]
 fog_enabled = true
-fog_light_color = Color(1, 1, 1, 1)
+fog_light_color = Color(3.1766297e-06, 0.9790984, 0.5228529, 1)
 fog_light_energy = 0.0
+fog_density = 0.03
 adjustment_enabled = true
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ey61u"]
@@ -88,12 +89,14 @@ script = ExtResource("1_tnfip")
 
 [node name="Floor" type="Sprite3D" parent="." unique_id=1986166356]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5, 0)
+modulate = Color(1, 0.85708, 0.89056754, 1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("2_6iwk6")
 
 [node name="SouthWall" type="Sprite3D" parent="." unique_id=1589300686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+modulate = Color(1, 0.85708, 0.89056754, 1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("3_ey61u")
@@ -113,6 +116,7 @@ pitch_scale = 7.8
 
 [node name="NorthWall" type="Sprite3D" parent="." unique_id=181897712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+modulate = Color(1, 0.85708, 0.89056754, 1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("3_ut7mc")
@@ -120,6 +124,7 @@ texture = ExtResource("3_ut7mc")
 [node name="WestWall" type="Sprite3D" parent="." unique_id=69529741]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 0)
 flip_h = true
+modulate = Color(1, 0.85708, 0.89056754, 1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("6_q8bdl")
@@ -145,12 +150,14 @@ stream = ExtResource("9_tem4x")
 
 [node name="EastWall" type="Sprite3D" parent="." unique_id=905174131]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
+modulate = Color(1, 0.85708, 0.89056754, 1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("3_ut7mc")
 
 [node name="Roof" type="Sprite3D" parent="." unique_id=971175611]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 0)
+modulate = Color(1, 0.85708, 0.89056754, 1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("2_6iwk6")
@@ -256,6 +263,7 @@ script = ExtResource("15_4xoq1")
 
 [node name="Dig1" type="Label3D" parent="CodeHandler" unique_id=1877899712]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -1.9705396)
+shaded = true
 texture_filter = 0
 text = "0"
 font = ExtResource("16_26qdf")
@@ -265,6 +273,7 @@ uppercase = true
 
 [node name="Dig2" type="Label3D" parent="CodeHandler" unique_id=2052069417]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -0.6705396)
+shaded = true
 texture_filter = 0
 text = "0"
 font = ExtResource("16_26qdf")
@@ -274,6 +283,7 @@ uppercase = true
 
 [node name="Dig3" type="Label3D" parent="CodeHandler" unique_id=151835913]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.447, 0.6294604)
+shaded = true
 texture_filter = 0
 text = "0"
 font = ExtResource("16_26qdf")
@@ -283,6 +293,7 @@ uppercase = true
 
 [node name="Dig4" type="Label3D" parent="CodeHandler" unique_id=1163272722]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.458, 1.9294605)
+shaded = true
 texture_filter = 0
 text = "0"
 font = ExtResource("16_26qdf")
