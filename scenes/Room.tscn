@@ -35,6 +35,7 @@ stereo = true
 size = Vector3(3.4657593, 6.011608, 0.14831543)
 
 [sub_resource type="Environment" id="Environment_88gup"]
+ambient_light_source = 1
 fog_enabled = true
 fog_light_color = Color(3.1766297e-06, 0.9790984, 0.5228529, 1)
 fog_light_energy = 0.0
@@ -196,8 +197,11 @@ texture_filter = 0
 texture = ExtResource("7_8h30a")
 
 [node name="Lighting" type="AreaLight3D" parent="." unique_id=841537485]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.7120705, 0)
-light_energy = 2.231
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.891841, 0)
+light_color = Color(1, 0.89, 0.89, 1)
+light_energy = 9.9
+light_indirect_energy = 16.0
+light_size = 1.0
 area_range = 64.635
 
 [node name="VentButton" type="StaticBody3D" parent="." unique_id=821008497]
