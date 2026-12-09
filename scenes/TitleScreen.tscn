@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://bw6r46ieiv5mb" path="res://assets/used/images/instruct2.png" id="22_bdpe2"]
 [ext_resource type="Texture2D" uid="uid://d3l7hs0wend5" path="res://assets/used/images/instruct3.png" id="23_0d6if"]
 [ext_resource type="Texture2D" uid="uid://gl05yw2s6hpg" path="res://assets/used/images/instruct4.png" id="24_bdpe2"]
+[ext_resource type="Texture2D" uid="uid://5bteu88q34lu" path="res://assets/used/images/instruct5.png" id="25_0d6if"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -337,7 +338,7 @@ texture_filter = 0
 texture = ExtResource("22_bdpe2")
 
 [node name="Instruction3" type="Sprite3D" parent="." unique_id=224550533]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, -0.165, -2.366, -4.4)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, 0, -2.366, -4.4)
 pixel_size = 0.001
 shaded = true
 texture_filter = 0
@@ -348,6 +349,13 @@ transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 
 pixel_size = 0.001
 shaded = true
 texture = ExtResource("24_bdpe2")
+
+[node name="Instruction5" type="Sprite3D" parent="." unique_id=523771738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, -4.4)
+pixel_size = 0.001
+shaded = true
+texture_filter = 0
+texture = ExtResource("25_0d6if")
 
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]
