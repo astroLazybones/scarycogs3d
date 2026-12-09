@@ -13,7 +13,7 @@ config_version=5
 config/name="SCARY VALVE 3D"
 run/main_scene="uid://d2e3o1id5bqox"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://b5w4a8uvvd3o5"
 
 [display]
 

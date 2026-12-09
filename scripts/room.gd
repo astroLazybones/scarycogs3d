@@ -3,7 +3,7 @@ extends Node3D
 var regular = preload("res://assets/used/images/crosshair.png")
 var clicking = preload("res://assets/used/images/crosshair45.png")
 var hover = preload("res://assets/used/images/crosshairhov.png")
-var fogchance = -600
+var fogchance = -1000
 var shapeee = 0
 var cogg = false
 var vb = false
@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		$SouthWall/Fan.rotate_z(-0.2)
 		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.0005, 0.0)
 		$Fog.playing = false
-		fogchance = max(fogchance - 2, -600.0)
+		fogchance = max(fogchance - 2, -1000.0)
 		$Cog.rotate_z(0.015)
 	else:
 		if $Fog.playing:
@@ -99,7 +99,7 @@ func _physics_process(delta: float) -> void:
 			fogchance = 0
 			if $ZaWarudo.environment.fog_light_energy >= 0.795:
 				get_tree().change_scene_to_file("res://scenes/Death.tscn")
-		elif randi_range(1+fogchance,5000) >= 5000 && fogchance >= 0:
+		elif randi_range(1+fogchance,10000) >= 10000 && fogchance > 0:
 			$Fog.playing = true
 		else:
-			fogchance += 2
+			fogchance += 3
