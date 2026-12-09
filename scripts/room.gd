@@ -89,9 +89,9 @@ func _physics_process(delta: float) -> void:
 		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -1.8, -180.0)
 	if $SouthWall/Fan/FanSound.playing:
 		$SouthWall/Fan.rotate_z(-0.2)
-		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.0005, 0.0)
+		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.002, 0.0)
 		$Fog.playing = false
-		fogchance = max(fogchance - 2, -1000.0)
+		fogchance = max(fogchance - 4, -1000.0)
 		$Cog.rotate_z(0.015)
 	else:
 		if $Fog.playing:
