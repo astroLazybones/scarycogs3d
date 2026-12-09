@@ -20,6 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://c7602rufaxuvn" path="res://assets/used/images/numble/digits.png" id="17_v0xar"]
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="18_vq22d"]
 [ext_resource type="Texture2D" uid="uid://ckop1b5hwabcg" path="res://assets/used/images/switch.png" id="20_ijstc"]
+[ext_resource type="Texture2D" uid="uid://dbvyy1y72m1bt" path="res://assets/used/images/instruct.png" id="21_08fpa"]
+[ext_resource type="Texture2D" uid="uid://bw6r46ieiv5mb" path="res://assets/used/images/instruct2.png" id="22_bdpe2"]
+[ext_resource type="Texture2D" uid="uid://d3l7hs0wend5" path="res://assets/used/images/instruct3.png" id="23_0d6if"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -316,6 +319,27 @@ light_energy = 9.9
 light_indirect_energy = 16.0
 light_size = 1.0
 area_range = 64.635
+
+[node name="Instruction1" type="Sprite3D" parent="." unique_id=1993225909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.351, -4.401)
+pixel_size = 0.001
+shaded = true
+texture_filter = 0
+texture = ExtResource("21_08fpa")
+
+[node name="Instruction2" type="Sprite3D" parent="." unique_id=781323157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.351, -4.401)
+pixel_size = 0.001
+shaded = true
+texture_filter = 0
+texture = ExtResource("22_bdpe2")
+
+[node name="Instruction3" type="Sprite3D" parent="." unique_id=224550533]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, -0.165, -2.366, -4.4)
+pixel_size = 0.001
+shaded = true
+texture_filter = 0
+texture = ExtResource("23_0d6if")
 
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]

@@ -419,6 +419,7 @@ texture = ExtResource("27_mweuj")
 
 [node name="Arrows" type="Sprite3D" parent="." unique_id=2001414271]
 transform = Transform3D(0.9970974, 0, 0.076137096, 0, 1.0000001, 0, -0.0761371, 0, 0.99709725, -2.2996595, 0.03255689, -2.1602287)
+visible = false
 flip_h = true
 pixel_size = 0.002
 shaded = true
