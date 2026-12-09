@@ -87,6 +87,7 @@ func _on_submit_input_event(camera: Node, event: InputEvent, event_position: Vec
 				$Dig4.modulate = cl[3]
 				if cl == [Color("00b400ff"),Color("00b400ff"),Color("00b400ff"),Color("00b400ff")]:
 					fin = true
+					$"../Arrows".visible = true
 					$SpareCursorHandle.position.x = 2
 					$Keypad/Correct.play()
 				else:

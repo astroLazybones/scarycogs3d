@@ -8,4 +8,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.rotate_z(delta)
+	if !$%SwitchArt.flip_v:
+		self.rotate_z(delta)
+	else:
+		self.rotate_z(delta/2)

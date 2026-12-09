@@ -102,4 +102,4 @@ func _physics_process(delta: float) -> void:
 		elif randi_range(1+fogchance,5000) >= 5000 && fogchance >= 0:
 			$Fog.playing = true
 		else:
-			fogchance += 3
+			fogchance += 2

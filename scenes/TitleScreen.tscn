@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="6_l7b4h"]
 [ext_resource type="Texture2D" uid="uid://c3bnwpo5jptow" path="res://assets/used/images/quit.png" id="7_1bmgf"]
 [ext_resource type="Texture2D" uid="uid://bwo588as2nd1h" path="res://assets/used/images/ventwall.png" id="8_3mdse"]
+[ext_resource type="Script" uid="uid://cnqihujq7vg0k" path="res://scripts/black_flashlighttscreen.gd" id="8_ijstc"]
 [ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="9_f48o8"]
 [ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="10_1bmgf"]
 [ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="11_v0xar"]
@@ -18,6 +19,7 @@
 [ext_resource type="Script" uid="uid://1tiy7m7ffudi" path="res://scripts/titlecog.gd" id="14_f48o8"]
 [ext_resource type="Texture2D" uid="uid://c7602rufaxuvn" path="res://assets/used/images/numble/digits.png" id="17_v0xar"]
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="18_vq22d"]
+[ext_resource type="Texture2D" uid="uid://ckop1b5hwabcg" path="res://assets/used/images/switch.png" id="20_ijstc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -27,13 +29,6 @@ size = Vector3(2.85, 1.4, 0.12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v0xar"]
 size = Vector3(1.1814117, 1.1073608, 0.053230286)
-
-[sub_resource type="Environment" id="Environment_l7b4h"]
-fog_enabled = true
-fog_light_color = Color(3.1766297e-06, 0.9790984, 0.5228529, 1)
-fog_light_energy = 0.0
-fog_density = 0.03
-adjustment_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60boe"]
 albedo_color = Color(0, 0, 1, 1)
@@ -52,6 +47,17 @@ albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_q7lne"]
 material = SubResource("StandardMaterial3D_26qdf")
+
+[sub_resource type="Environment" id="Environment_vq22d"]
+ambient_light_source = 1
+fog_enabled = true
+fog_light_color = Color(3.1766297e-06, 0.9790984, 0.5228529, 1)
+fog_light_energy = 0.0
+fog_density = 0.03
+adjustment_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y4bqf"]
+size = Vector3(0.96191406, 1.2133789, 0.9070053)
 
 [node name="TitleScreen" type="Node3D" unique_id=1447735531]
 script = ExtResource("1_ch40n")
@@ -105,6 +111,15 @@ shape = SubResource("BoxShape3D_v0xar")
 [node name="Buttonart" type="Sprite3D" parent="Camera3D/Quit" unique_id=1717103906]
 texture_filter = 0
 texture = ExtResource("7_1bmgf")
+
+[node name="BlackFlashlight" type="SpotLight3D" parent="Camera3D" unique_id=421899072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22839099, 0)
+visible = false
+light_color = Color(0.54509807, 0, 1, 1)
+light_energy = 16.0
+spot_range = 15.874
+spot_angle = 50.0
+script = ExtResource("8_ijstc")
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=483194190]
 stream = ExtResource("6_85feu")
@@ -167,9 +182,6 @@ modulate = Color(1, 0.85708, 0.89056754, 1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("6_l7b4h")
-
-[node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=98029848]
-environment = SubResource("Environment_l7b4h")
 
 [node name="VentButton" type="StaticBody3D" parent="." unique_id=560384160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 3.75, 5)
@@ -238,7 +250,7 @@ texture = ExtResource("5_4l16e")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -1.9705396)
 shaded = true
 texture_filter = 0
-text = "0"
+text = "_"
 font = ExtResource("18_vq22d")
 font_size = 366
 horizontal_alignment = 0
@@ -248,7 +260,7 @@ uppercase = true
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -0.6705396)
 shaded = true
 texture_filter = 0
-text = "0"
+text = "_"
 font = ExtResource("18_vq22d")
 font_size = 366
 horizontal_alignment = 0
@@ -258,7 +270,7 @@ uppercase = true
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.447, 0.6294604)
 shaded = true
 texture_filter = 0
-text = "0"
+text = "_"
 font = ExtResource("18_vq22d")
 font_size = 366
 horizontal_alignment = 0
@@ -268,11 +280,42 @@ uppercase = true
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.458, 1.9294605)
 shaded = true
 texture_filter = 0
-text = "0"
+text = "_"
 font = ExtResource("18_vq22d")
 font_size = 366
 horizontal_alignment = 0
 uppercase = true
+
+[node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=720890069]
+environment = SubResource("Environment_vq22d")
+
+[node name="Switch" type="StaticBody3D" parent="." unique_id=1968890704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3542175, -0.40308785, -0.5428454)
+
+[node name="SwitchArt" type="Sprite3D" parent="Switch" unique_id=440005478]
+unique_name_in_owner = true
+transform = Transform3D(0.80493826, 0, 0.5933585, 0, 1, 0, -0.5933585, 0, 0.80493826, 0, 0, 0)
+pixel_size = 0.0025
+shaded = true
+texture_filter = 0
+texture = ExtResource("20_ijstc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch" unique_id=1079005306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019042969, 0.022705078, 0.023906708)
+shape = SubResource("BoxShape3D_y4bqf")
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="Switch" unique_id=338127942]
+stream = ExtResource("6_85feu")
+pitch_scale = 3.0
+max_polyphony = 2
+
+[node name="Lighting" type="AreaLight3D" parent="." unique_id=1143489402]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.891841, 0)
+light_color = Color(1, 0.7337254, 0.74716777, 1)
+light_energy = 9.9
+light_indirect_energy = 16.0
+light_size = 1.0
+area_range = 64.635
 
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]
@@ -281,3 +324,4 @@ uppercase = true
 [connection signal="mouse_entered" from="Camera3D/Play" to="." method="_on_play_mouse_entered"]
 [connection signal="mouse_exited" from="Camera3D/Play" to="." method="_on_play_mouse_exited"]
 [connection signal="input_event" from="Camera3D/Quit" to="." method="_on_quit_input_event"]
+[connection signal="input_event" from="Switch" to="." method="_on_switch_input_event"]
