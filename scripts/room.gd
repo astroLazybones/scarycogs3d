@@ -5,6 +5,7 @@ var clicking = preload("res://assets/used/images/crosshair45.png")
 var hover = preload("res://assets/used/images/crosshairhov.png")
 var fogchance = -1000
 var shapeee = 0
+var countdown = 30
 var cogg = false
 var vb = false
 var locked = true
@@ -62,8 +63,19 @@ func _on_static_body_3d_input_event(camera: Node, event: InputEvent, event_posit
 	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && Input.is_action_just_pressed("Clicky"):
 		if locked:
 			$WestWall/Door/StaticBody3D/TechnicallyHandleRattle.play()
-		elif $WestWall/Door.rotation.y != 0:
+		elif $WestWall/Door.rotation.y == 0:
 			$WestWall/Door/StaticBody3D/DoorOpen.play()
+			$WestWall/Door.rotation_degrees.y = -38
+			$WestWall/Door.position.x = -2.61
+			$WestWall/Door.position.y = -1.47
+			$WestWall/Door.position.z = 1.46
+
+func _on_static_body_3d_mouse_entered() -> void:
+	if !locked && $WestWall/Door.rotation.y != 0:
+		shapeee = 2
+
+func _on_static_body_3d_mouse_exited() -> void:
+	shapeee = 1
 
 # lights
 
@@ -92,14 +104,21 @@ func _physics_process(delta: float) -> void:
 		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.002, 0.0)
 		$Fog.playing = false
 		fogchance = max(fogchance - 4, -1000.0)
-		$Cog.rotate_z(0.015)
+		if countdown == 0:
+			$Cog.rotate_z(0.015)
+		else: countdown = max(countdown - delta, 0.0)
 	else:
 		if $Fog.playing:
 			$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.001, 0.80)
-			fogchance = 0
+			if $ZaWarudo.environment.fog_light_energy <= 0:
+				fogchance = -300
+			else:
+				fogchance = -10
 			if $ZaWarudo.environment.fog_light_energy >= 0.795:
 				get_tree().change_scene_to_file("res://scenes/Death.tscn")
 		elif randi_range(1+fogchance,10000) >= 10000 && fogchance > 0:
 			$Fog.playing = true
 		else:
 			fogchance += 3
+	if $LockCheck.position != Vector3(0,0,0):
+		locked = false

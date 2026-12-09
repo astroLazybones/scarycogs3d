@@ -95,7 +95,7 @@ size = Vector3(0.8831787, 1.0361328, 0.07577515)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uu2tf"]
 size = Vector3(0.96191406, 1.2133789, 0.9070053)
 
-[node name="Node3D" type="Node3D" unique_id=343273922]
+[node name="Room" type="Node3D" unique_id=343273922]
 script = ExtResource("1_tnfip")
 
 [node name="Floor" type="Sprite3D" parent="." unique_id=1986166356]
@@ -141,7 +141,7 @@ texture_filter = 0
 texture = ExtResource("6_q8bdl")
 
 [node name="Door" type="Sprite3D" parent="WestWall" unique_id=554734815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4986615, -1.9245155, 0.10678768)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -2.5, -1.925, 0.1)
 shaded = true
 texture_filter = 0
 texture = ExtResource("7_0gmcu")
@@ -261,6 +261,29 @@ shape = SubResource("BoxShape3D_100yv")
 stream = ExtResource("15_0mkbn")
 volume_db = -8.585
 pitch_scale = 12.5
+
+[node name="Back" type="Sprite3D" parent="Pipe" unique_id=342695004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6118844, -0.20850885, 0.43348265)
+modulate = Color(0, 0, 0, 1)
+pixel_size = 0.0011
+texture = ExtResource("2_6iwk6")
+
+[node name="ValveInteg" type="Label3D" parent="Pipe/Back" unique_id=137106056]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.020673752)
+modulate = Color(0.8509804, 0, 0, 1)
+text = "Valve
+Self
+Hold
+Integrity:
+_"
+font = ExtResource("16_26qdf")
+uppercase = true
+
+[node name="Failure" type="AudioStreamPlayer3D" parent="Pipe/Back" unique_id=1754414789]
+unique_name_in_owner = true
+stream = ExtResource("17_xihw3")
+pitch_scale = 3.4
 
 [node name="Submit" type="StaticBody3D" parent="." unique_id=1700256834]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.7402072, -2.2991085, 4.8515)
@@ -440,7 +463,11 @@ pixel_size = 0.001
 shaded = true
 texture = ExtResource("30_3kpot")
 
+[node name="LockCheck" type="Node3D" parent="." unique_id=1753263741]
+
 [connection signal="input_event" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_input_event"]
+[connection signal="mouse_entered" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_mouse_entered"]
+[connection signal="mouse_exited" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_mouse_exited"]
 [connection signal="input_event" from="Cog" to="." method="_cog_input_event"]
 [connection signal="mouse_entered" from="Cog" to="." method="_cog_mouse_entered"]
 [connection signal="mouse_exited" from="Cog" to="." method="_cog_mouse_exited"]
