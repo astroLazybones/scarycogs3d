@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://d3l7hs0wend5" path="res://assets/used/images/instruct3.png" id="23_0d6if"]
 [ext_resource type="Texture2D" uid="uid://gl05yw2s6hpg" path="res://assets/used/images/instruct4.png" id="24_bdpe2"]
 [ext_resource type="Texture2D" uid="uid://5bteu88q34lu" path="res://assets/used/images/instruct5.png" id="25_0d6if"]
+[ext_resource type="Texture2D" uid="uid://caorlkrtyx2j8" path="res://assets/used/images/HARDMODE.png" id="26_hvy54"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -124,8 +125,15 @@ visible = false
 light_color = Color(0.54509807, 0, 1, 1)
 light_energy = 3.0
 spot_range = 16.0
-spot_angle = 50.0
+spot_angle = 90.0
 script = ExtResource("8_ijstc")
+
+[node name="HardMode" type="Sprite3D" parent="Camera3D" unique_id=664072606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.608777, -0.18205063, -2.1886106)
+visible = false
+pixel_size = 0.005
+texture_filter = 0
+texture = ExtResource("26_hvy54")
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=483194190]
 stream = ExtResource("6_85feu")
