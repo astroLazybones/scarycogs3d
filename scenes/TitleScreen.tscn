@@ -84,7 +84,7 @@ texture_filter = 0
 texture = ExtResource("3_dfj8j")
 
 [node name="Title" type="Sprite3D" parent="Camera3D" unique_id=1608596495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1582644, 1.62221, -2.311168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.103884, 1.62221, -2.311168)
 offset = Vector2(50, 0)
 no_depth_test = true
 texture_filter = 0

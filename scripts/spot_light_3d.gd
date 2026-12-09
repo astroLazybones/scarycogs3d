@@ -13,4 +13,4 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if $"../../Switch/SwitchArt".flip_v:
-		$"../../Cog".rotation_degrees.z = max($"../../Cog".rotation_degrees.z - 0.02, -180)
+		$"../../Cog".rotation_degrees.z = max($"../../Cog".rotation_degrees.z - rad_to_deg(0.0025), -180)

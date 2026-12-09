@@ -254,8 +254,8 @@ shape = SubResource("BoxShape3D_100yv")
 
 [node name="Squeltch" type="AudioStreamPlayer3D" parent="Pipe/Honk" unique_id=554355734]
 stream = ExtResource("15_0mkbn")
-volume_db = -21.357
-pitch_scale = 6.4
+volume_db = -8.585
+pitch_scale = 12.5
 
 [node name="Submit" type="StaticBody3D" parent="." unique_id=1700256834]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.7402072, -2.2991085, 4.8515)

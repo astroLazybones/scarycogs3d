@@ -86,6 +86,7 @@ offset_bottom = 267.0
 mouse_filter = 2
 
 [node name="Tick" type="Sprite2D" parent="Fullscreen/BoxBox" unique_id=2056231431]
+visible = false
 z_index = 1
 texture_filter = 1
 position = Vector2(22, -11)
