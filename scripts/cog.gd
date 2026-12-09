@@ -14,7 +14,6 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta:float):
 	if self.rotation.z >= deg_to_rad(0):
-		print($CogArt.modulate[1])
 		$CogArt.modulate[1] = -(self.rotation_degrees.z-180)/180
 		$CogArt.modulate[2] = -(self.rotation_degrees.z-180)/180
 	else:

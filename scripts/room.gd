@@ -64,7 +64,18 @@ func _on_static_body_3d_input_event(camera: Node, event: InputEvent, event_posit
 			$WestWall/Door/StaticBody3D/TechnicallyHandleRattle.play()
 		elif $WestWall/Door.rotation.y != 0:
 			$WestWall/Door/StaticBody3D/DoorOpen.play()
-		
+
+# lights
+
+func _on_switch_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && Input.is_action_just_pressed("Clicky"):
+		$Switch/SwitchArt.flip_v = !$Switch/SwitchArt.flip_v
+
+func _on_switch_mouse_entered() -> void:
+	shapeee = 1
+	
+func _on_switch_mouse_exited() -> void:
+	shapeee = 2
 
 # now all at once (sounded like a cool comment) (probably a bad idea to do this in 1 node though idk)
 

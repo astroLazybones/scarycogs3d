@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://dddhi2fbxyoeg" path="res://assets/used/sounds/doorcorrect.wav" id="9_tem4x"]
 [ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="10_b5ryx"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="11_3q5rq"]
+[ext_resource type="Script" uid="uid://c0b0qkku0i6di" path="res://scripts/spot_light_3d.gd" id="11_v8fim"]
 [ext_resource type="Script" uid="uid://c4ik40goggcwe" path="res://scripts/goop.gd" id="14_rqwvl"]
 [ext_resource type="AudioStream" uid="uid://cusxxfurrmb78" path="res://assets/used/sounds/squeltch.wav" id="15_0mkbn"]
 [ext_resource type="Script" uid="uid://c1cawjfcko3u1" path="res://scripts/codeman.gd" id="15_4xoq1"]
@@ -87,6 +88,7 @@ size = Vector3(0.82458496, 1.0234222, 0.06015396)
 size = Vector3(0.8831787, 1.0361328, 0.07577515)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uu2tf"]
+size = Vector3(0.96191406, 1.2133789, 0.9070053)
 
 [node name="Node3D" type="Node3D" unique_id=343273922]
 script = ExtResource("1_tnfip")
@@ -177,12 +179,13 @@ modulate = Color(0, 0, 0, 1)
 position = Vector2(320, 209)
 texture = ExtResource("2_6iwk6")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Player" unique_id=1606375714]
+[node name="BlackFlashlight" type="SpotLight3D" parent="Player" unique_id=1606375714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22839099, 0)
 visible = false
 light_color = Color(0.54509807, 0, 1, 1)
 light_energy = 16.0
 spot_range = 15.874
+script = ExtResource("11_v8fim")
 
 [node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=2095454398]
 environment = SubResource("Environment_88gup")
@@ -376,14 +379,18 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("2_6iwk6")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=349894969]
+[node name="Switch" type="StaticBody3D" parent="." unique_id=349894969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3542175, -0.40308785, -0.5428454)
 
-[node name="Sprite3D" type="Sprite3D" parent="StaticBody3D" unique_id=376204587]
-transform = Transform3D(0.80493826, 0, 0.5933585, 0, 1, 0, -0.5933585, 0, 0.80493826, -4.3542175, -0.40308785, -0.5428454)
+[node name="SwitchArt" type="Sprite3D" parent="Switch" unique_id=376204587]
+transform = Transform3D(0.80493826, 0, 0.5933585, 0, 1, 0, -0.5933585, 0, 0.80493826, 0, 0, 0)
 pixel_size = 0.0025
+shaded = true
+texture_filter = 0
 texture = ExtResource("24_s4iwo")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1437691152]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch" unique_id=1437691152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019042969, 0.022705078, 0.023906708)
 shape = SubResource("BoxShape3D_uu2tf")
 
 [connection signal="input_event" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_input_event"]
@@ -412,3 +419,6 @@ shape = SubResource("BoxShape3D_uu2tf")
 [connection signal="input_event" from="CodeHandler/Keypad/Quatro" to="CodeHandler" method="_on_quatro_input_event"]
 [connection signal="mouse_entered" from="CodeHandler/Keypad/Quatro" to="CodeHandler/SpareCursorHandle" method="_on_quatro_mouse_entered"]
 [connection signal="mouse_exited" from="CodeHandler/Keypad/Quatro" to="CodeHandler/SpareCursorHandle" method="_on_quatro_mouse_exited"]
+[connection signal="input_event" from="Switch" to="." method="_on_switch_input_event"]
+[connection signal="mouse_entered" from="Switch" to="." method="_on_switch_mouse_entered"]
+[connection signal="mouse_exited" from="Switch" to="." method="_on_switch_mouse_exited"]
