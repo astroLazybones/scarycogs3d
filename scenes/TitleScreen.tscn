@@ -202,6 +202,24 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("13_3mdse")
 
+[node name="Back" type="Sprite3D" parent="Pipe" unique_id=882383102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6118844, -0.20850885, 0.43348265)
+modulate = Color(0, 0, 0, 1)
+pixel_size = 0.0012
+texture = ExtResource("5_4l16e")
+
+[node name="ValveInteg" type="Label3D" parent="Pipe/Back" unique_id=2129038690]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.020673752)
+modulate = Color(0.8509804, 0, 0, 1)
+text = "Valve
+Self
+Hold
+Integrity:
+0.0"
+font = ExtResource("18_vq22d")
+uppercase = true
+
 [node name="Cog" type="StaticBody3D" parent="." unique_id=1249762503]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 1.2499716, -4.008806)
 script = ExtResource("14_f48o8")
