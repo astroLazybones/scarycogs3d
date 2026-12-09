@@ -43,7 +43,7 @@ size = Vector3(3.4657593, 6.011608, 0.14831543)
 [sub_resource type="Environment" id="Environment_88gup"]
 ambient_light_source = 1
 fog_enabled = true
-fog_light_color = Color(3.1766297e-06, 0.9790984, 0.5228529, 1)
+fog_light_color = Color(1, 1, 0, 1)
 fog_light_energy = 0.0
 fog_density = 0.03
 adjustment_enabled = true
