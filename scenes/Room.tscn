@@ -185,6 +185,7 @@ visible = false
 light_color = Color(0.54509807, 0, 1, 1)
 light_energy = 16.0
 spot_range = 15.874
+spot_angle = 50.0
 script = ExtResource("11_v8fim")
 
 [node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=2095454398]
@@ -392,6 +393,11 @@ texture = ExtResource("24_s4iwo")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Switch" unique_id=1437691152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019042969, 0.022705078, 0.023906708)
 shape = SubResource("BoxShape3D_uu2tf")
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="Switch" unique_id=2044871124]
+stream = ExtResource("5_6iwk6")
+pitch_scale = 3.0
+max_polyphony = 2
 
 [connection signal="input_event" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_input_event"]
 [connection signal="input_event" from="Cog" to="." method="_cog_input_event"]

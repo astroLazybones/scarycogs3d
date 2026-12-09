@@ -10,3 +10,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	self.visible = $"../../Switch/SwitchArt".flip_v
 	$"../../Lighting".visible = !$"../../Switch/SwitchArt".flip_v
+
+func _physics_process(delta: float) -> void:
+	if $"../../Switch/SwitchArt".flip_v:
+		$"../../Cog".rotation_degrees.z = max($"../../Cog".rotation_degrees.z - 0.02, -180)

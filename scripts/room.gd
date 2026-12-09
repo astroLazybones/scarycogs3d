@@ -69,6 +69,7 @@ func _on_static_body_3d_input_event(camera: Node, event: InputEvent, event_posit
 
 func _on_switch_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && Input.is_action_just_pressed("Clicky"):
+		$Switch/Tick.play()
 		$Switch/SwitchArt.flip_v = !$Switch/SwitchArt.flip_v
 
 func _on_switch_mouse_entered() -> void:
