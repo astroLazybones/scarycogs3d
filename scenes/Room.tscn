@@ -110,7 +110,7 @@ material = SubResource("StandardMaterial3D_dchwh")
 size = Vector3(0.17095947, 0.18383789, 0.5683594)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mm8jf"]
-size = Vector3(1.0443726, 1.0224609, 0.6420288)
+size = Vector3(1.0443726, 1.0224609, 1.0984802)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jk6fi"]
 albedo_color = Color(0, 0.5882353, 0, 1)
@@ -533,7 +533,7 @@ mesh = SubResource("BoxMesh_fy2o3")
 [node name="RightTurner" type="StaticBody3D" parent="CrankStuff" unique_id=1503152469]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CrankStuff/RightTurner" unique_id=2041862450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0008239746, -0.0034179688, -0.2059021)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0008239746, -0.0034179688, 0.022323608)
 shape = SubResource("BoxShape3D_mm8jf")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CrankStuff/RightTurner" unique_id=503802133]
