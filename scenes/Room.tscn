@@ -267,11 +267,13 @@ pitch_scale = 12.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6118844, -0.20850885, 0.43348265)
 modulate = Color(0, 0, 0, 1)
 pixel_size = 0.0012
+texture_filter = 0
 texture = ExtResource("2_6iwk6")
 
 [node name="ValveInteg" type="Label3D" parent="Pipe/Back" unique_id=137106056]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.020673752)
+texture_filter = 0
 modulate = Color(0.8509804, 0, 0, 1)
 text = "Valve
 Self
