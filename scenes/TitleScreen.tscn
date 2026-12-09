@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://dbvyy1y72m1bt" path="res://assets/used/images/instruct.png" id="21_08fpa"]
 [ext_resource type="Texture2D" uid="uid://bw6r46ieiv5mb" path="res://assets/used/images/instruct2.png" id="22_bdpe2"]
 [ext_resource type="Texture2D" uid="uid://d3l7hs0wend5" path="res://assets/used/images/instruct3.png" id="23_0d6if"]
+[ext_resource type="Texture2D" uid="uid://gl05yw2s6hpg" path="res://assets/used/images/instruct4.png" id="24_bdpe2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -66,6 +67,7 @@ size = Vector3(0.96191406, 1.2133789, 0.9070053)
 script = ExtResource("1_ch40n")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1035207472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16127713, 0)
 fov = 106.2
 script = ExtResource("3_3mdse")
 
@@ -119,8 +121,8 @@ texture = ExtResource("7_1bmgf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22839099, 0)
 visible = false
 light_color = Color(0.54509807, 0, 1, 1)
-light_energy = 16.0
-spot_range = 15.874
+light_energy = 3.0
+spot_range = 16.0
 spot_angle = 50.0
 script = ExtResource("8_ijstc")
 
@@ -340,6 +342,12 @@ pixel_size = 0.001
 shaded = true
 texture_filter = 0
 texture = ExtResource("23_0d6if")
+
+[node name="Instruction4" type="Sprite3D" parent="." unique_id=1588741612]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -4.5341907, -2.1062586, -0.22160661)
+pixel_size = 0.001
+shaded = true
+texture = ExtResource("24_bdpe2")
 
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]
