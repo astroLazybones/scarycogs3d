@@ -38,7 +38,7 @@ func _on_left_turner_input_event(camera: Node, event: InputEvent, event_position
 		if len(current) == 5 && current != solution:
 			current = []
 			$Wrong.play()
-		elif current != solution:
+		elif current == solution:
 			$Correct.play()
 		$LeftTurner/Tick.play()
 
@@ -49,7 +49,7 @@ func _on_right_turner_input_event(camera: Node, event: InputEvent, event_positio
 		if len(current) == 5 && current != solution:
 			current = []
 			$Wrong.play()
-		elif current != solution:
+		elif current == solution:
 			$Correct.play()
 		$RightTurner/Tick.play()
 
