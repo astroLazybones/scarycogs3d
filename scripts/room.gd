@@ -9,6 +9,7 @@ var countdown = 30
 var cogg = false
 var vb = false
 var locked = true
+var chest = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -104,6 +105,18 @@ func _on_right_turner_mouse_entered() -> void:
 func _on_right_turner_mouse_exited() -> void:
 	shapeee = 2
 
+# hidden button
+
+func _on_hidden_button_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && Input.is_action_just_pressed("Clicky") && $HiddenButton.visible:
+		locked = false
+
+func _on_hidden_button_mouse_entered() -> void:
+	shapeee = 1 * (-int($HiddenButton.visible)+2)
+
+func _on_hidden_button_mouse_exited() -> void:
+	shapeee = 2
+	
 # now all at once (sounded like a cool comment) (probably a bad idea to do this in 1 node though idk)
 
 func _physics_process(delta: float) -> void:

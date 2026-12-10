@@ -30,7 +30,10 @@ func _process(delta: float) -> void:
 		
 		if final == 4.8:
 			$Moving.playing = false
-
+	if correct && !$"../Switch/SwitchArt".flip_v:
+		$"../HiddenButton".visible = true
+	else:
+		$"../HiddenButton".visible = false
 
 func _on_left_turner_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
@@ -42,6 +45,7 @@ func _on_left_turner_input_event(camera: Node, event: InputEvent, event_position
 			$Wrong.play()
 		elif current == solution && !correct:
 			correct = true
+			$"../NoteHolder".visible = true
 			$Correct.play()
 		$LeftTurner/Tick.play()
 
@@ -55,6 +59,7 @@ func _on_right_turner_input_event(camera: Node, event: InputEvent, event_positio
 			$Wrong.play()
 		elif current == solution && !correct:
 			correct = true
+			$"../NoteHolder".visible = true
 			$Correct.play()
 		$RightTurner/Tick.play()
 

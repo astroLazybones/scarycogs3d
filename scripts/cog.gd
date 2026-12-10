@@ -5,7 +5,7 @@ var soundedalarm = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 			$%Failure.play()
 			soundedalarm = true
 		self.rotation.z = min(self.rotation.z + 0.006, deg_to_rad(180))
+		$FlowSound.volume_db = -30.0 + ((self.rotation_degrees.z+180.0)/360.0)*(30.0-11.0)
 		if self.rotation.z >= deg_to_rad(179):
 			get_tree().change_scene_to_file("res://scenes/Death.tscn")
 	$%ValveInteg.text = """Valve
