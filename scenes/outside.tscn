@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c8y8nvuol1bdv"]
 
 [ext_resource type="Texture2D" uid="uid://by8ynl5wkbd5x" path="res://assets/used/images/basicahhhouse.png" id="1_p61qw"]
+[ext_resource type="Script" uid="uid://vj4vwt776750" path="res://scenes/house.gd" id="2_nsm10"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nsm10"]
 albedo_color = Color(0.29843083, 0.36136097, 0, 1)
@@ -11,17 +12,18 @@ size = Vector3(1000, 35, 1000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dmvrw"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_nsm10"]
-
 [sub_resource type="Environment" id="Environment_p61qw"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_nsm10"]
 
 [node name="Outside" type="Node3D" unique_id=2020648773]
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1361559395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 43.576206, -144.01414)
+[node name="House" type="Sprite3D" parent="." unique_id=1361559395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44, -125)
 pixel_size = 0.06
 texture_filter = 0
 texture = ExtResource("1_p61qw")
+script = ExtResource("2_nsm10")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1843048203]
 
@@ -31,11 +33,35 @@ mesh = SubResource("BoxMesh_dmvrw")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=324022810]
 shape = SubResource("BoxShape3D_dmvrw")
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=911897244]
-mesh = SubResource("QuadMesh_nsm10")
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=606007243]
 environment = SubResource("Environment_p61qw")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1062657170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.94518, 0)
+
+[node name="Rublee" type="CPUParticles3D" parent="." unique_id=911897244]
+transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0, 0, 0, 1, -22.586506, 16.974949, -119.100426)
+amount = 100
+lifetime = 4.0
+speed_scale = 5.0
+mesh = SubResource("QuadMesh_nsm10")
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
+
+[node name="Rublee2" type="CPUParticles3D" parent="." unique_id=1279205218]
+transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0, 0, 0, 1, 19.536499, 16.290257, -122.58063)
+amount = 100
+lifetime = 4.0
+speed_scale = 5.0
+mesh = SubResource("QuadMesh_nsm10")
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
+
+[node name="Rublee3" type="CPUParticles3D" parent="." unique_id=1423080925]
+transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0, 0, 0, 1, -0.77853394, 16.974949, -119.100426)
+amount = 100
+lifetime = 4.0
+speed_scale = 5.0
+mesh = SubResource("QuadMesh_nsm10")
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
