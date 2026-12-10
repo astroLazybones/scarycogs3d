@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c8y8nvuol1bdv"]
+
+[ext_resource type="Texture2D" uid="uid://by8ynl5wkbd5x" path="res://assets/used/images/basicahhhouse.png" id="1_p61qw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nsm10"]
+albedo_color = Color(0.29843083, 0.36136097, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dmvrw"]
+material = SubResource("StandardMaterial3D_nsm10")
+size = Vector3(1000, 35, 1000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dmvrw"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_nsm10"]
+
+[sub_resource type="Environment" id="Environment_p61qw"]
+
+[node name="Outside" type="Node3D" unique_id=2020648773]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1361559395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 43.576206, -144.01414)
+pixel_size = 0.06
+texture_filter = 0
+texture = ExtResource("1_p61qw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1843048203]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1454667448]
+mesh = SubResource("BoxMesh_dmvrw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=324022810]
+shape = SubResource("BoxShape3D_dmvrw")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=911897244]
+mesh = SubResource("QuadMesh_nsm10")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=606007243]
+environment = SubResource("Environment_p61qw")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1062657170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.94518, 0)

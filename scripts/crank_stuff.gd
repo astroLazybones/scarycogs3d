@@ -6,6 +6,7 @@ var final = self.position.z
 var turn = 90.0
 var current = []
 var solution = [2]
+var correct = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -34,22 +35,26 @@ func _process(delta: float) -> void:
 func _on_left_turner_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		turn -= 90.0
-		current.append(0)
+		if solution != current:
+			current.append(0)
 		if len(current) == 5 && current != solution:
 			current = []
 			$Wrong.play()
-		elif current == solution:
+		elif current == solution && !correct:
+			correct = true
 			$Correct.play()
 		$LeftTurner/Tick.play()
 
 func _on_right_turner_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
 		turn += 90.0
-		current.append(1)
+		if solution != current:
+			current.append(1)
 		if len(current) == 5 && current != solution:
 			current = []
 			$Wrong.play()
-		elif current == solution:
+		elif current == solution && !correct:
+			correct = true
 			$Correct.play()
 		$RightTurner/Tick.play()
 
