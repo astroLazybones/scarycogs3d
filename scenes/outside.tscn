@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://by8ynl5wkbd5x" path="res://assets/used/images/basicahhhouse.png" id="1_p61qw"]
 [ext_resource type="Script" uid="uid://vj4vwt776750" path="res://scenes/house.gd" id="2_nsm10"]
+[ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="3_8lkp2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nsm10"]
 albedo_color = Color(0.29843083, 0.36136097, 0, 1)
@@ -14,16 +15,29 @@ size = Vector3(1000, 35, 1000)
 
 [sub_resource type="Environment" id="Environment_p61qw"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_nsm10"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpx5"]
+albedo_color = Color(0.40784314, 0, 0, 1)
+emission = Color(1, 0, 0, 1)
+grow = true
+grow_amount = -7.467
+
+[sub_resource type="SphereMesh" id="SphereMesh_ht1us"]
+material = SubResource("StandardMaterial3D_udpx5")
 
 [node name="Outside" type="Node3D" unique_id=2020648773]
 
 [node name="House" type="Sprite3D" parent="." unique_id=1361559395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44, -125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, -125)
 pixel_size = 0.06
 texture_filter = 0
 texture = ExtResource("1_p61qw")
 script = ExtResource("2_nsm10")
+
+[node name="Crumbling" type="AudioStreamPlayer3D" parent="House" unique_id=554293080]
+stream = ExtResource("3_8lkp2")
+volume_db = 19.158
+pitch_scale = 0.55
+autoplay = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1843048203]
 
@@ -44,7 +58,7 @@ transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0,
 amount = 100
 lifetime = 4.0
 speed_scale = 5.0
-mesh = SubResource("QuadMesh_nsm10")
+mesh = SubResource("SphereMesh_ht1us")
 initial_velocity_min = 5.0
 initial_velocity_max = 20.0
 
@@ -53,7 +67,7 @@ transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0,
 amount = 100
 lifetime = 4.0
 speed_scale = 5.0
-mesh = SubResource("QuadMesh_nsm10")
+mesh = SubResource("SphereMesh_ht1us")
 initial_velocity_min = 5.0
 initial_velocity_max = 20.0
 
@@ -62,6 +76,6 @@ transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0,
 amount = 100
 lifetime = 4.0
 speed_scale = 5.0
-mesh = SubResource("QuadMesh_nsm10")
+mesh = SubResource("SphereMesh_ht1us")
 initial_velocity_min = 5.0
 initial_velocity_max = 20.0

@@ -12,11 +12,13 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	if self.position.y > -12:
+	if self.position.y > -8.65:
 		self.position.x = sin(timer)
-		self.position.y = 44-(timer/50.0)
+		self.position.y = 50-(timer/25.0)
 		timer += delta*100.0
 	else:
+		self.visible = false
+		$Crumbling.stop()
 		$"../Rublee".emitting = false
 		$"../Rublee2".emitting = false
 		$"../Rublee3".emitting = false
