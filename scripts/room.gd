@@ -89,6 +89,20 @@ func _on_switch_mouse_entered() -> void:
 	
 func _on_switch_mouse_exited() -> void:
 	shapeee = 2
+	
+# crank cursor shape stuff
+
+func _on_left_turner_mouse_entered() -> void:
+	shapeee = 2
+
+func _on_left_turner_mouse_exited() -> void:
+	shapeee = 1
+
+func _on_right_turner_mouse_entered() -> void:
+	shapeee = 2
+
+func _on_right_turner_mouse_exited() -> void:
+	shapeee = 1
 
 # now all at once (sounded like a cool comment) (probably a bad idea to do this in 1 node though idk)
 
