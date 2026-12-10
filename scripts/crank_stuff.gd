@@ -37,6 +37,7 @@ func _on_left_turner_input_event(camera: Node, event: InputEvent, event_position
 		current.append(0)
 		while len(current) > 5:
 			current.remove_at(0)
+		$LeftTurner/Tick.play()
 
 func _on_right_turner_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
@@ -44,6 +45,9 @@ func _on_right_turner_input_event(camera: Node, event: InputEvent, event_positio
 		current.append(1)
 		while len(current) > 5:
 			current.remove_at(0)
+		$RightTurner/Tick.play()
 
 func _physics_process(delta: float) -> void:
 	$Crank.rotation_degrees.z = lerp($Crank.rotation_degrees.z, turn, 0.1)
+	if current == solution:
+		pass

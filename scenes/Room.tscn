@@ -551,6 +551,11 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("33_gks7w")
 
+[node name="Tick" type="AudioStreamPlayer3D" parent="CrankStuff/RightTurner" unique_id=1114941244]
+stream = ExtResource("5_6iwk6")
+pitch_scale = 3.0
+max_polyphony = 2
+
 [node name="LeftTurner" type="StaticBody3D" parent="CrankStuff" unique_id=1324523141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1175523, 0, 0.052969933)
 
@@ -568,6 +573,11 @@ pixel_size = 0.001
 shaded = true
 texture_filter = 0
 texture = ExtResource("33_gks7w")
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="CrankStuff/LeftTurner" unique_id=145088201]
+stream = ExtResource("5_6iwk6")
+pitch_scale = 3.0
+max_polyphony = 2
 
 [node name="Moving" type="AudioStreamPlayer3D" parent="CrankStuff" unique_id=1323607050]
 stream = ExtResource("35_defc0")

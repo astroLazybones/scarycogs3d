@@ -93,16 +93,16 @@ func _on_switch_mouse_exited() -> void:
 # crank cursor shape stuff
 
 func _on_left_turner_mouse_entered() -> void:
-	shapeee = 2
+	shapeee = 1
 
 func _on_left_turner_mouse_exited() -> void:
-	shapeee = 1
-
-func _on_right_turner_mouse_entered() -> void:
 	shapeee = 2
 
-func _on_right_turner_mouse_exited() -> void:
+func _on_right_turner_mouse_entered() -> void:
 	shapeee = 1
+
+func _on_right_turner_mouse_exited() -> void:
+	shapeee = 2
 
 # now all at once (sounded like a cool comment) (probably a bad idea to do this in 1 node though idk)
 
@@ -130,7 +130,7 @@ func _physics_process(delta: float) -> void:
 				fogchance = -10
 			if $ZaWarudo.environment.fog_light_energy >= 0.795:
 				get_tree().change_scene_to_file("res://scenes/Death.tscn")
-		elif randi_range(1+fogchance,10000) >= 10000 && fogchance > 0:
+		elif randi_range(1+fogchance,10000) >= 10000 && fogchance > 0 && countdown == 0.0:
 			$Fog.playing = true
 		else:
 			fogchance += 3
