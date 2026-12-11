@@ -633,8 +633,7 @@ texture_filter = 0
 texture = ExtResource("38_7plp7")
 
 [node name="HiddenButton" type="StaticBody3D" parent="." unique_id=1394831174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.9, 2)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7990675, 1.8765076, -3.1994145)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HiddenButton" unique_id=2033345116]
 shape = SubResource("BoxShape3D_7plp7")
@@ -643,7 +642,7 @@ shape = SubResource("BoxShape3D_7plp7")
 mesh = SubResource("BoxMesh_veq03")
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="HiddenButton" unique_id=785681109]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4533941, 3.079, 3.5477176)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 stream = ExtResource("5_6iwk6")
 pitch_scale = 3.0
 max_polyphony = 2
