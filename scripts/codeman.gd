@@ -5,8 +5,11 @@ extends Node
 var curdig = 0
 var digs = []
 var cl = []
-var solution = [randi_range(1,4), randi_range(1,4), randi_range(1,4), randi_range(1,4)]
+var solution = []
 var fin = false
+var first = true
+var times = 1
+var options = [1,2,3,4]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -76,6 +79,16 @@ func _on_submit_input_event(camera: Node, event: InputEvent, event_position: Vec
 		if !fin:
 			$Keypad/Tick.play()
 			if len(digs) > 3:
+				if first:
+					for i in range(4):
+						if (randi_range(times,4) == 4 && first):
+							solution.append(digs[i])
+							first = false
+						else:
+							options = [1,2,3,4]
+							options.erase(digs[i])
+							solution.append(options.pick_random())
+						times += 1
 				for i in len(digs):
 					if digs[i] == solution[i]:
 						cl.append(Color("00b400ff"))
