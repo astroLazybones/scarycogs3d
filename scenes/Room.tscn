@@ -38,7 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://b6ehfvsvpoy4o" path="res://assets/used/images/arrow.png" id="33_gks7w"]
 [ext_resource type="AudioStream" uid="uid://d1vffqrevqj7m" path="res://assets/used/sounds/moving.wav" id="35_defc0"]
 [ext_resource type="Texture2D" uid="uid://cl6gqv3ygsisw" path="res://assets/used/images/findme.png" id="38_7plp7"]
-[ext_resource type="Script" uid="uid://cqn2tbyalyfvn" path="res://scenes/jam_painting.gd" id="38_bew2o"]
+[ext_resource type="Script" uid="uid://cqn2tbyalyfvn" path="res://scripts/jam_painting.gd" id="38_bew2o"]
 [ext_resource type="Texture2D" uid="uid://bonnrr68whmju" path="res://assets/used/images/key.png" id="39_veq03"]
 [ext_resource type="Texture2D" uid="uid://dihtq7wq02k10" path="res://assets/used/images/painting.png" id="40_j82yb"]
 

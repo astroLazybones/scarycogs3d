@@ -25,8 +25,7 @@ func _process(delta: float) -> void:
 		self.position.y = max(self.position.z - delta, -14.0)
 		$"../Camera3D/re".modulate[3] = lerp($"../Camera3D/re".modulate[3], 0.0, 2*delta)
 		$"../Camera3D/FadeOut".rotate_z(delta*1.2)
-		$"../Camera3D/FadeOut".mesh.size = Vector3($"../Camera3D/FadeOut".mesh.size[0]+delta/2,$"../Camera3D/FadeOut".mesh.size[1]+delta/2,0)
-		print($"../Camera3D/FadeOut".mesh.size)
+		$"../Camera3D/FadeOut".mesh.size = Vector3($"../Camera3D/FadeOut".mesh.size[0]+delta/1.3,$"../Camera3D/FadeOut".mesh.size[1]+delta/1.3,0)
 		if $"../Camera3D/FadeOut".mesh.size.x >= 4:
 			pass
 		
