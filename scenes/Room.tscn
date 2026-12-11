@@ -142,7 +142,7 @@ bottom_radius = 0.03955078
 height = 1.6178131
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7plp7"]
-size = Vector3(0.39985353, 0.34394532, 0.41816407)
+size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j82yb"]
 albedo_color = Color(1, 0, 1, 1)
@@ -643,7 +643,6 @@ texture = ExtResource("38_7plp7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7990675, 1.8765076, -3.1994145)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HiddenButton" unique_id=2033345116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017797947, 0.009667993, 0.031347513)
 shape = SubResource("BoxShape3D_7plp7")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="HiddenButton" unique_id=1695260280]

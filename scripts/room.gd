@@ -40,8 +40,8 @@ func _cog_mouse_exited() -> void:
 
 func _cog_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision"):
-		cogg = true
 		$Cog/Tick.play()
+		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -20, -180.0)
 
 # vent / fog
 
@@ -154,8 +154,6 @@ func _physics_process(delta: float) -> void:
 		$VentButton.position.z = 5.4
 	elif !Input.is_action_pressed("Clicky") || !vb:
 		$VentButton.position.z = 5
-	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && cogg:
-		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -2, -180.0)
 	if $SouthWall/Fan/FanSound.playing:
 		$SouthWall/Fan.rotate_z(-0.2)
 		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.002, 0.0)
