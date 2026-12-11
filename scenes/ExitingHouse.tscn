@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ckbxvb2r5pyvm"]
 
-[ext_resource type="Script" uid="uid://cqhyrqmoxtswu" path="res://scenes/stairs.gd" id="1_euqnc"]
+[ext_resource type="Script" uid="uid://cqhyrqmoxtswu" path="res://scripts/stairs.gd" id="1_euqnc"]
 [ext_resource type="Texture2D" uid="uid://2pmh2rbpjda7" path="res://assets/used/images/leave.png" id="2_mj5lx"]
 [ext_resource type="Texture2D" uid="uid://1qyg3u2ytl3d" path="res://assets/used/images/return.png" id="3_ukgfu"]
 
@@ -17,10 +17,13 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 16.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mj5lx"]
-size = Vector2(720, 348)
+size = Vector2(776, 380)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ukgfu"]
-size = Vector2(692, 388)
+size = Vector2(608, 320)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mj5lx"]
+size = Vector3(0.2, 0.2, 0.2)
 
 [node name="House" type="Node3D" unique_id=1753508142]
 
@@ -94,11 +97,14 @@ environment = SubResource("Environment_euqnc")
 transform = Transform3D(-1, -9.876344e-15, 8.7422755e-08, -3.0825404e-08, 0.9357735, -0.35260156, -8.18079e-08, -0.35260156, -0.9357735, 0, -3.0349188, -13.142981)
 
 [node name="re" type="StaticBody2D" parent="Camera3D" unique_id=883213058]
-position = Vector2(540, 62)
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(98, 50)
 scale = Vector2(0.25, 0.25)
+input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera3D/re" unique_id=543011257]
-position = Vector2(8, 2)
+position = Vector2(4, -2)
 shape = SubResource("RectangleShape2D_mj5lx")
 
 [node name="Return?" type="Sprite2D" parent="Camera3D/re" unique_id=1249794585]
@@ -106,14 +112,23 @@ texture_filter = 1
 texture = ExtResource("3_ukgfu")
 
 [node name="lv" type="StaticBody2D" parent="Camera3D" unique_id=951821133]
-position = Vector2(540, 62)
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(564, 39)
 scale = Vector2(0.25, 0.25)
+input_pickable = true
 
 [node name="Leave?" type="Sprite2D" parent="Camera3D/lv" unique_id=83919859]
 texture_filter = 1
-position = Vector2(-1772, -12)
 texture = ExtResource("2_mj5lx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera3D/lv" unique_id=22298359]
-position = Vector2(-1786, 18)
+position = Vector2(-24, 20)
 shape = SubResource("RectangleShape2D_ukgfu")
+
+[node name="FadeOut" type="MeshInstance3D" parent="Camera3D" unique_id=1548106327]
+transform = Transform3D(1, 8.348877e-14, 3.3395509e-13, 0, 1, 0, 0, 0, 1, 0, 1.1920929e-07, -3)
+mesh = SubResource("BoxMesh_mj5lx")
+
+[connection signal="input_event" from="Camera3D/re" to="Stairs" method="_on_re_input_event"]
+[connection signal="input_event" from="Camera3D/lv" to="Stairs" method="_on_lv_input_event"]
