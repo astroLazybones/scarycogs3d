@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="13_3mdse"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="14_3mdse"]
 [ext_resource type="Script" uid="uid://1tiy7m7ffudi" path="res://scripts/titlecog.gd" id="14_f48o8"]
-[ext_resource type="Texture2D" uid="uid://c7602rufaxuvn" path="res://assets/used/images/numble/digits.png" id="17_v0xar"]
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="18_vq22d"]
 [ext_resource type="Texture2D" uid="uid://ckop1b5hwabcg" path="res://assets/used/images/switch.png" id="20_ijstc"]
 [ext_resource type="Texture2D" uid="uid://dbvyy1y72m1bt" path="res://assets/used/images/instruct.png" id="21_08fpa"]
@@ -26,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://gl05yw2s6hpg" path="res://assets/used/images/instruct4.png" id="24_bdpe2"]
 [ext_resource type="Texture2D" uid="uid://5bteu88q34lu" path="res://assets/used/images/instruct5.png" id="25_0d6if"]
 [ext_resource type="Texture2D" uid="uid://caorlkrtyx2j8" path="res://assets/used/images/HARDMODE.png" id="26_hvy54"]
+[ext_resource type="Texture2D" uid="uid://dihtq7wq02k10" path="res://assets/used/images/painting.png" id="27_dchwh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -42,18 +42,6 @@ albedo_color = Color(0, 0, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_2ktle"]
 material = SubResource("StandardMaterial3D_60boe")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mkbn"]
-albedo_color = Color(0, 1, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_vq22d"]
-material = SubResource("StandardMaterial3D_0mkbn")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26qdf"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_q7lne"]
-material = SubResource("StandardMaterial3D_26qdf")
-
 [sub_resource type="Environment" id="Environment_vq22d"]
 ambient_light_source = 1
 fog_enabled = true
@@ -64,6 +52,17 @@ adjustment_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y4bqf"]
 size = Vector3(0.96191406, 1.2133789, 0.9070053)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jk6fi"]
+top_radius = 0.23095703
+bottom_radius = 0.23095703
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5fnl5"]
+albedo_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2n7uf"]
+material = SubResource("StandardMaterial3D_5fnl5")
+size = Vector3(0.38000488, 1.5331421, 0.14208984)
 
 [node name="TitleScreen" type="Node3D" unique_id=1447735531]
 script = ExtResource("1_ch40n")
@@ -240,86 +239,6 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("14_3mdse")
 
-[node name="Submit" type="StaticBody3D" parent="." unique_id=267877496]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 3.7402072, -2.2991085, 4.8515)
-
-[node name="Button" type="MeshInstance3D" parent="Submit" unique_id=659544994]
-transform = Transform3D(0.9999993, 0, 0, 0, 1, 0, 0, 0, 0.9999993, 0, 0, 0)
-mesh = SubResource("BoxMesh_vq22d")
-
-[node name="Clear" type="StaticBody3D" parent="." unique_id=558555056]
-transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 3.7402072, -3.85, 4.8515)
-
-[node name="Button" type="MeshInstance3D" parent="Clear" unique_id=1752470476]
-mesh = SubResource("BoxMesh_q7lne")
-
-[node name="Keypad" type="Sprite3D" parent="." unique_id=1493721694]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 3.5477176, -3.079, 0.45339423)
-pixel_size = 0.005
-shaded = true
-texture_filter = 0
-texture = ExtResource("17_v0xar")
-
-[node name="Uno" type="StaticBody3D" parent="Keypad" unique_id=2115585929]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.9578834, 0, 0)
-
-[node name="Dos" type="StaticBody3D" parent="Keypad" unique_id=1824712554]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.46616226, 0, 0)
-
-[node name="Tres" type="StaticBody3D" parent="Keypad" unique_id=1645281097]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.8861115, 0, 0)
-
-[node name="Quatro" type="StaticBody3D" parent="Keypad" unique_id=1827272445]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.0527892, 0, -2.3841858e-07)
-
-[node name="Back" type="Sprite3D" parent="." unique_id=506873094]
-transform = Transform3D(-6.556708e-08, 0, -1, 0, 1, 0, 1.5, 0, -4.371139e-08, 4.376747, -2.0905187, 0.78044546)
-modulate = Color(0, 0, 0, 1)
-pixel_size = 0.005
-shaded = true
-texture_filter = 0
-texture = ExtResource("5_4l16e")
-
-[node name="Dig1" type="Label3D" parent="." unique_id=1780754618]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -1.9705396)
-shaded = true
-texture_filter = 0
-text = "_"
-font = ExtResource("18_vq22d")
-font_size = 366
-horizontal_alignment = 0
-uppercase = true
-
-[node name="Dig2" type="Label3D" parent="." unique_id=742577630]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.472, -0.6705396)
-shaded = true
-texture_filter = 0
-text = "_"
-font = ExtResource("18_vq22d")
-font_size = 366
-horizontal_alignment = 0
-uppercase = true
-
-[node name="Dig3" type="Label3D" parent="." unique_id=95165768]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.447, 0.6294604)
-shaded = true
-texture_filter = 0
-text = "_"
-font = ExtResource("18_vq22d")
-font_size = 366
-horizontal_alignment = 0
-uppercase = true
-
-[node name="Dig4" type="Label3D" parent="." unique_id=73244910]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5, -1.458, 1.9294605)
-shaded = true
-texture_filter = 0
-text = "_"
-font = ExtResource("18_vq22d")
-font_size = 366
-horizontal_alignment = 0
-uppercase = true
-
 [node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=720890069]
 environment = SubResource("Environment_vq22d")
 
@@ -385,6 +304,24 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("25_0d6if")
 
+[node name="JamPainting" type="Sprite3D" parent="." unique_id=1275635563]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5576625, 2.1479952, 2.0520656)
+pixel_size = 0.004
+shaded = true
+texture_filter = 0
+texture = ExtResource("27_dchwh")
+
+[node name="Nob" type="StaticBody3D" parent="JamPainting" unique_id=565200487]
+transform = Transform3D(1, 0, -4.371139e-08, -4.371139e-08, 1.9106855e-15, -1, 0, 1, 1.9106855e-15, 1.4999999, 1, -2.1)
+
+[node name="Nobmodel" type="MeshInstance3D" parent="JamPainting/Nob" unique_id=994813262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+mesh = SubResource("CylinderMesh_jk6fi")
+
+[node name="Nobmodelext" type="MeshInstance3D" parent="JamPainting/Nob/Nobmodel" unique_id=278393468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.1871506, 0.24823809, 0)
+mesh = SubResource("BoxMesh_2n7uf")
+
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]
 [connection signal="mouse_exited" from="Camera3D/Settings" to="." method="_on_settings_mouse_exited"]
@@ -393,3 +330,6 @@ texture = ExtResource("25_0d6if")
 [connection signal="mouse_exited" from="Camera3D/Play" to="." method="_on_play_mouse_exited"]
 [connection signal="input_event" from="Camera3D/Quit" to="." method="_on_quit_input_event"]
 [connection signal="input_event" from="Switch" to="." method="_on_switch_input_event"]
+[connection signal="input_event" from="JamPainting/Nob" to="JamPainting" method="_on_nob_input_event"]
+[connection signal="mouse_entered" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_entered"]
+[connection signal="mouse_exited" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_exited"]
