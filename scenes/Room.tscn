@@ -153,11 +153,11 @@ size = Vector3(0.7233887, 0.46142578, 0.03552246)
 top_radius = 0.23095703
 bottom_radius = 0.23095703
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5fnl5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bew2o"]
 albedo_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bew2o"]
-material = SubResource("StandardMaterial3D_5fnl5")
+material = SubResource("StandardMaterial3D_bew2o")
 size = Vector3(0.38000488, 1.5331421, 0.14208984)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lii01"]
@@ -713,7 +713,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4
 stream = ExtResource("18_100yv")
 
 [node name="SpareCursorHandle" type="Node3D" parent="CodeHandler" unique_id=2132154696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
 script = ExtResource("21_60boe")
 
 [node name="Back" type="Sprite3D" parent="CodeHandler" unique_id=1433107243]
@@ -734,6 +733,12 @@ texture = ExtResource("2_6iwk6")
 [connection signal="mouse_entered" from="VentButton" to="." method="_on_vent_button_mouse_entered"]
 [connection signal="mouse_exited" from="VentButton" to="." method="_on_vent_button_mouse_exited"]
 [connection signal="input_event" from="Pipe/Honk" to="Pipe" method="_on_honk_input_event"]
+[connection signal="input_event" from="Submit" to="CodeHandler" method="_on_submit_input_event"]
+[connection signal="mouse_entered" from="Submit" to="CodeHandler/SpareCursorHandle" method="_on_submit_mouse_entered"]
+[connection signal="mouse_exited" from="Submit" to="CodeHandler/SpareCursorHandle" method="_on_submit_mouse_exited"]
+[connection signal="input_event" from="Clear" to="CodeHandler" method="_on_clear_input_event"]
+[connection signal="mouse_entered" from="Clear" to="CodeHandler/SpareCursorHandle" method="_on_clear_mouse_entered"]
+[connection signal="mouse_exited" from="Clear" to="CodeHandler/SpareCursorHandle" method="_on_clear_mouse_exited"]
 [connection signal="input_event" from="Switch" to="." method="_on_switch_input_event"]
 [connection signal="mouse_entered" from="Switch" to="." method="_on_switch_mouse_entered"]
 [connection signal="mouse_exited" from="Switch" to="." method="_on_switch_mouse_exited"]
@@ -755,3 +760,15 @@ texture = ExtResource("2_6iwk6")
 [connection signal="input_event" from="JamPainting/Nob" to="JamPainting" method="_on_nob_input_event"]
 [connection signal="mouse_entered" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_entered"]
 [connection signal="mouse_exited" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_exited"]
+[connection signal="input_event" from="CodeHandler/Keypad/Uno" to="CodeHandler" method="_on_uno_input_event"]
+[connection signal="mouse_entered" from="CodeHandler/Keypad/Uno" to="CodeHandler/SpareCursorHandle" method="_on_uno_mouse_entered"]
+[connection signal="mouse_exited" from="CodeHandler/Keypad/Uno" to="CodeHandler/SpareCursorHandle" method="_on_uno_mouse_exited"]
+[connection signal="input_event" from="CodeHandler/Keypad/Dos" to="CodeHandler" method="_on_dos_input_event"]
+[connection signal="mouse_entered" from="CodeHandler/Keypad/Dos" to="CodeHandler/SpareCursorHandle" method="_on_dos_mouse_entered"]
+[connection signal="mouse_exited" from="CodeHandler/Keypad/Dos" to="CodeHandler/SpareCursorHandle" method="_on_dos_mouse_exited"]
+[connection signal="input_event" from="CodeHandler/Keypad/Tres" to="CodeHandler" method="_on_tres_input_event"]
+[connection signal="mouse_entered" from="CodeHandler/Keypad/Tres" to="CodeHandler/SpareCursorHandle" method="_on_tres_mouse_entered"]
+[connection signal="mouse_exited" from="CodeHandler/Keypad/Tres" to="CodeHandler/SpareCursorHandle" method="_on_tres_mouse_exited"]
+[connection signal="input_event" from="CodeHandler/Keypad/Quatro" to="CodeHandler" method="_on_quatro_input_event"]
+[connection signal="mouse_entered" from="CodeHandler/Keypad/Quatro" to="CodeHandler/SpareCursorHandle" method="_on_quatro_mouse_entered"]
+[connection signal="mouse_exited" from="CodeHandler/Keypad/Quatro" to="CodeHandler/SpareCursorHandle" method="_on_quatro_mouse_exited"]
