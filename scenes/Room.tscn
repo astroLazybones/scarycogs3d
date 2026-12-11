@@ -141,6 +141,7 @@ bottom_radius = 0.03955078
 height = 1.6178131
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7plp7"]
+size = Vector3(0.2, 0.2, 0.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j82yb"]
 albedo_color = Color(1, 0, 1, 1)
@@ -149,6 +150,7 @@ emission = Color(1, 0, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_veq03"]
 material = SubResource("StandardMaterial3D_j82yb")
+size = Vector3(0.2, 0.2, 0.2)
 
 [node name="Room" type="Node3D" unique_id=343273922]
 script = ExtResource("1_tnfip")
@@ -631,13 +633,20 @@ texture_filter = 0
 texture = ExtResource("38_7plp7")
 
 [node name="HiddenButton" type="StaticBody3D" parent="." unique_id=1394831174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, -5.4, -5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.9, 2)
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HiddenButton" unique_id=2033345116]
 shape = SubResource("BoxShape3D_7plp7")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="HiddenButton" unique_id=1695260280]
 mesh = SubResource("BoxMesh_veq03")
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="HiddenButton" unique_id=785681109]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4533941, 3.079, 3.5477176)
+stream = ExtResource("5_6iwk6")
+pitch_scale = 3.0
+max_polyphony = 2
 
 [connection signal="input_event" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_input_event"]
 [connection signal="mouse_entered" from="WestWall/Door/StaticBody3D" to="." method="_on_static_body_3d_mouse_entered"]

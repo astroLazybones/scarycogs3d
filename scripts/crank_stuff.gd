@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 		
 		if final == 4.8:
 			$Moving.playing = false
-	if correct && !$"../Switch/SwitchArt".flip_v:
+	if correct && !$"../Switch/SwitchArt".flip_v && $"../LockCheck".position == Vector3(0,0,0):
 		$"../HiddenButton".visible = true
 	else:
 		$"../HiddenButton".visible = false

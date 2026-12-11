@@ -108,8 +108,10 @@ func _on_right_turner_mouse_exited() -> void:
 # hidden button
 
 func _on_hidden_button_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
-	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && Input.is_action_just_pressed("Clicky") && $HiddenButton.visible:
-		locked = false
+	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && Input.is_action_just_pressed("Clicky") && $HiddenButton.visible && locked:
+		$LockCheck.position = Vector3(1,0,0)
+		$HiddenButton/Tick.play()
+		$HiddenButton.visible = false
 
 func _on_hidden_button_mouse_entered() -> void:
 	shapeee = 1 * (-int($HiddenButton.visible)+2)
