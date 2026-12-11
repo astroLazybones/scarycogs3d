@@ -128,14 +128,14 @@ func _physics_process(delta: float) -> void:
 	elif !Input.is_action_pressed("Clicky") || !vb:
 		$VentButton.position.z = 5
 	if Input.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && cogg:
-		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -1.8, -180.0)
+		$Cog.rotation_degrees.z = max($Cog.rotation_degrees.z + -2, -180.0)
 	if $SouthWall/Fan/FanSound.playing:
 		$SouthWall/Fan.rotate_z(-0.2)
 		$ZaWarudo.environment.fog_light_energy = max($ZaWarudo.environment.fog_light_energy - 0.002, 0.0)
 		$Fog.playing = false
 		fogchance = max(fogchance - 4, -1000.0)
 		if countdown == 0.0:
-			$Cog.rotate_z(0.015)
+			$Cog.rotate_z(0.005)
 	else:
 		if $Fog.playing:
 			$ZaWarudo.environment.fog_light_energy = min($ZaWarudo.environment.fog_light_energy + 0.001, 0.80)
