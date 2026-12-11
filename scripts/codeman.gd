@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 
 # tf do i do about the cursor
 
