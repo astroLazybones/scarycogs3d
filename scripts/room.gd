@@ -109,7 +109,7 @@ func _on_right_turner_mouse_exited() -> void:
 
 func _on_hidden_button_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_pressed("LockVision") && Input.is_action_just_pressed("Clicky") && $HiddenButton.visible && locked:
-		$LockCheck.position = Vector3(1,0,0)
+		$Key.visible = true
 		$HiddenButton/Tick.play()
 		$HiddenButton.visible = false
 
@@ -119,6 +119,27 @@ func _on_hidden_button_mouse_entered() -> void:
 func _on_hidden_button_mouse_exited() -> void:
 	shapeee = 2
 	
+# exit
+
+func _on_exit_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision") && event.is_action_pressed("Clicky"):
+		get_tree().change_scene_to_file("res://scenes/ExitingHouse.tscn")
+
+func _on_exit_mouse_entered() -> void:
+	shapeee = 1
+
+
+func _on_exit_mouse_exited() -> void:
+	shapeee = 2
+
+# key
+
+func _on_key_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision") && event.is_action_pressed("Clicky"):
+		$Key/Tick.play()
+		$LockCheck.position = Vector3(1,0,0)
+		$Key.visible = false
+
 # now all at once (sounded like a cool comment) (probably a bad idea to do this in 1 node though idk)
 
 func _physics_process(delta: float) -> void:

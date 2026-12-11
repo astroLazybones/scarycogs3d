@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://ckbxvb2r5pyvm"]
+
+[ext_resource type="Script" uid="uid://cqhyrqmoxtswu" path="res://scenes/stairs.gd" id="1_euqnc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4buv0"]
+size = Vector3(5.1069336, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_euqnc"]
+size = Vector3(4.35, 8, 0.05)
+
+[sub_resource type="Environment" id="Environment_euqnc"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 16.0
+
+[node name="House" type="Node3D" unique_id=1753508142]
+
+[node name="Stairs" type="Node3D" parent="." unique_id=1203350296]
+script = ExtResource("1_euqnc")
+
+[node name="Stair8" type="MeshInstance3D" parent="Stairs" unique_id=210817090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.7135806, -3.6783195)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair9" type="MeshInstance3D" parent="Stairs" unique_id=1421391198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.7135806, -2.6783195)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair10" type="MeshInstance3D" parent="Stairs" unique_id=762100221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.7135806, -4.6783195)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair11" type="MeshInstance3D" parent="Stairs" unique_id=2029519894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7135806, -1.6783195)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair12" type="MeshInstance3D" parent="Stairs" unique_id=1263313197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7135806, -5.6783195)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair13" type="MeshInstance3D" parent="Stairs" unique_id=2029969512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7135806, -0.67831945)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair14" type="MeshInstance3D" parent="Stairs" unique_id=420086653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.7135806, -6.6783195)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair" type="MeshInstance3D" parent="Stairs" unique_id=1178398281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2864194, 3.3216805)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair2" type="MeshInstance3D" parent="Stairs" unique_id=772469021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2864194, 4.3216805)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair3" type="MeshInstance3D" parent="Stairs" unique_id=1351997635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2864194, 2.3216805)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair4" type="MeshInstance3D" parent="Stairs" unique_id=798405909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2864194, 5.3216805)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair5" type="MeshInstance3D" parent="Stairs" unique_id=2014044305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2864194, 1.3216805)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair6" type="MeshInstance3D" parent="Stairs" unique_id=393750460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2864194, 6.3216805)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Stair7" type="MeshInstance3D" parent="Stairs" unique_id=1024396192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2864194, 0.32168055)
+mesh = SubResource("BoxMesh_4buv0")
+
+[node name="Door" type="MeshInstance3D" parent="Stairs" unique_id=341198803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 6.8)
+mesh = SubResource("BoxMesh_euqnc")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=265896812]
+environment = SubResource("Environment_euqnc")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1941142292]
+transform = Transform3D(-1, -9.876344e-15, 8.7422755e-08, -3.0825404e-08, 0.9357735, -0.35260156, -8.18079e-08, -0.35260156, -0.9357735, 0, -3.0349188, -13.142981)
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera3D" unique_id=83919859]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Camera3D" unique_id=1249794585]

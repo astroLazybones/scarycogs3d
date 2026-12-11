@@ -65,6 +65,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.94518, 0)
 
 [node name="Rublee" type="CPUParticles3D" parent="." unique_id=911897244]
 transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0, 0, 0, 1, -22.586506, 15.117121, -119.100426)
+emitting = false
 amount = 100
 lifetime = 4.0
 speed_scale = 5.0
@@ -74,6 +75,7 @@ initial_velocity_max = 20.0
 
 [node name="Rublee2" type="CPUParticles3D" parent="." unique_id=1279205218]
 transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0, 0, 0, 1, 19.536499, 14.432428, -122.58063)
+emitting = false
 amount = 100
 lifetime = 4.0
 speed_scale = 5.0
@@ -83,6 +85,7 @@ initial_velocity_max = 20.0
 
 [node name="Rublee3" type="CPUParticles3D" parent="." unique_id=1423080925]
 transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0, 0, 0, 1, -0.77853394, 15.117121, -119.100426)
+emitting = false
 amount = 100
 lifetime = 4.0
 speed_scale = 5.0

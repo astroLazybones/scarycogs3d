@@ -5,7 +5,8 @@ var sun = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Input.set_custom_mouse_cursor(null)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -14,7 +15,8 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if self.position.y > -8.65 && sun && Input.is_action_pressed("Clicky"):
-		$"../Sun".rotate_z(-0.015)
+		print($"../Sun".rotation_degrees.z)
+		$"../Sun".rotation.z = max($"../Sun".rotation.z - 0.015, deg_to_rad(-750))
 		$Crumbling.playing = true
 		$"../Rublee".emitting = true
 		$"../Rublee2".emitting = true
@@ -22,7 +24,7 @@ func _physics_process(delta: float) -> void:
 		self.position.x = sin(timer)
 		self.position.y = 50-(timer/25.0)
 		timer += delta*100.0
-	elif self.position.y <= -8.65:
+	elif $"../Sun".rotation_degrees.z <= -750:
 		self.visible = false
 		$Crumbling.playing = false
 		$"../Rublee".emitting = false
