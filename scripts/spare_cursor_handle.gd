@@ -26,6 +26,10 @@ func _on_submit_mouse_entered() -> void:
 func _on_clear_mouse_entered() -> void:
 	if self.position.x == 0:
 		self.position.x = 1
+		
+func _on_nob_mouse_entered() -> void:
+	if self.position.x == 0:
+		self.position.x = 1
 
 # exitry
 func _on_uno_mouse_exited() -> void:
@@ -49,5 +53,9 @@ func _on_submit_mouse_exited() -> void:
 		self.position.x = 0
 
 func _on_clear_mouse_exited() -> void:
+	if self.position.x == 1:
+		self.position.x = 0
+
+func _on_nob_mouse_exited() -> void:
 	if self.position.x == 1:
 		self.position.x = 0
