@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://bbrgqu3pobtkw"]
+
+[ext_resource type="Texture2D" uid="uid://cbyoetc1qe35i" path="res://assets/used/images/propertitle.png" id="2_qy7ns"]
+[ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="3_bhgus"]
+[ext_resource type="Texture2D" uid="uid://caorlkrtyx2j8" path="res://assets/used/images/HARDMODE.png" id="4_ikmrc"]
+[ext_resource type="Texture2D" uid="uid://cvpnony2b8wpp" path="res://assets/used/images/star.png" id="5_f0gkl"]
+[ext_resource type="AudioStream" uid="uid://drd3nnw4osqom" path="res://assets/used/sounds/ping.wav" id="6_r4vgg"]
+[ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="7_m03b8"]
+[ext_resource type="Texture2D" uid="uid://bwo588as2nd1h" path="res://assets/used/images/ventwall.png" id="8_p0hgx"]
+[ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="9_68e3g"]
+[ext_resource type="Texture2D" uid="uid://c7qyy5mq6pb4l" path="res://assets/used/images/basicwall.png" id="10_a4ruj"]
+[ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="11_ncdqt"]
+[ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="12_dy6r0"]
+[ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="13_17ehr"]
+[ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="14_7258p"]
+[ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="15_o46dp"]
+[ext_resource type="Texture2D" uid="uid://ckop1b5hwabcg" path="res://assets/used/images/switch.png" id="16_vi0kn"]
+[ext_resource type="Texture2D" uid="uid://dihtq7wq02k10" path="res://assets/used/images/painting.png" id="22_1vxeg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_doxdx"]
+size = Vector3(0.57250977, 0.5639038, 0.1437378)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60boe"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8cxe"]
+material = SubResource("StandardMaterial3D_60boe")
+
+[sub_resource type="Environment" id="Environment_gqj3n"]
+ambient_light_source = 1
+fog_enabled = true
+fog_light_color = Color(3.1766297e-06, 0.9790984, 0.5228529, 1)
+fog_light_energy = 0.0
+fog_density = 0.03
+adjustment_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aw3fh"]
+size = Vector3(0.96191406, 1.2133789, 0.9070053)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_na5bs"]
+top_radius = 0.23095703
+bottom_radius = 0.23095703
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5fnl5"]
+albedo_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ae3hi"]
+material = SubResource("StandardMaterial3D_5fnl5")
+size = Vector3(0.38000488, 1.5331421, 0.14208984)
+
+[node name="strikeapose" type="Node3D" unique_id=1528186579]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1273323159]
+transform = Transform3D(-0.021950716, 0, -0.99975914, 0, 1, 0, 0.99975914, 0, -0.021950716, 0, 0.6420558, 0)
+fov = 52.0
+
+[node name="Title" type="Sprite3D" parent="Camera3D" unique_id=1513966172]
+transform = Transform3D(1, 0, 1.8626451e-09, 0, 1, 0, -1.8626451e-09, 0, 1, -0.45885596, 0.043866098, -3.9557142)
+offset = Vector2(50, 0)
+no_depth_test = true
+texture_filter = 0
+texture = ExtResource("2_qy7ns")
+
+[node name="Fade" type="Sprite3D" parent="Camera3D" unique_id=62890358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29412246)
+modulate = Color(0, 0, 0, 0)
+texture_filter = 0
+texture = ExtResource("3_bhgus")
+
+[node name="BlackFlashlight" type="SpotLight3D" parent="Camera3D" unique_id=470154964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22839099, 0)
+visible = false
+light_color = Color(0.54509807, 0, 1, 1)
+light_energy = 3.0
+spot_range = 16.0
+spot_angle = 90.0
+
+[node name="HardMode" type="Sprite3D" parent="Camera3D" unique_id=521822348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.608777, -0.18205063, -2.1886106)
+visible = false
+pixel_size = 0.005
+texture_filter = 0
+texture = ExtResource("4_ikmrc")
+
+[node name="Comp" type="StaticBody3D" parent="Camera3D" unique_id=742258242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.556267, -0.6572047, -1.6413107)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Comp" unique_id=1420445336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.0206604, 0.002960205)
+shape = SubResource("BoxShape3D_doxdx")
+
+[node name="Star" type="Sprite3D" parent="Camera3D/Comp" unique_id=1235477574]
+pixel_size = 0.001
+texture_filter = 0
+texture = ExtResource("5_f0gkl")
+
+[node name="Ping" type="AudioStreamPlayer3D" parent="Camera3D/Comp" unique_id=413804162]
+stream = ExtResource("6_r4vgg")
+pitch_scale = 3.0
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=508292758]
+stream = ExtResource("7_m03b8")
+pitch_scale = 3.0
+max_polyphony = 2
+
+[node name="Floor" type="Sprite3D" parent="." unique_id=1265295180]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -5, 0)
+modulate = Color(1, 0.85708, 0.89056754, 1)
+shaded = true
+texture_filter = 0
+texture = ExtResource("3_bhgus")
+
+[node name="SouthWall" type="Sprite3D" parent="." unique_id=644297050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+modulate = Color(1, 0.85708, 0.89056754, 1)
+shaded = true
+texture_filter = 0
+texture = ExtResource("8_p0hgx")
+
+[node name="Fan" type="Sprite3D" parent="SouthWall" unique_id=498155942]
+transform = Transform3D(-0.22089323, 0.975298, 0, -0.975298, -0.22089323, 0, 0, 0, 1, 2.99388, 3.7679577, 0.22082996)
+offset = Vector2(3, 3)
+pixel_size = 0.017
+shaded = true
+texture_filter = 0
+texture = ExtResource("9_68e3g")
+
+[node name="NorthWall" type="Sprite3D" parent="." unique_id=867669142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+modulate = Color(1, 0.85708, 0.89056754, 1)
+shaded = true
+texture_filter = 0
+texture = ExtResource("10_a4ruj")
+
+[node name="WestWall" type="Sprite3D" parent="." unique_id=820228365]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 0)
+flip_h = true
+modulate = Color(1, 0.85708, 0.89056754, 1)
+shaded = true
+texture_filter = 0
+texture = ExtResource("11_ncdqt")
+
+[node name="Door" type="Sprite3D" parent="WestWall" unique_id=816860346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4986615, -1.9245155, 0.10678768)
+shaded = true
+texture_filter = 0
+texture = ExtResource("12_dy6r0")
+
+[node name="Roof" type="Sprite3D" parent="." unique_id=1936885110]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5, 0)
+modulate = Color(1, 0.85708, 0.89056754, 1)
+shaded = true
+texture_filter = 0
+texture = ExtResource("3_bhgus")
+
+[node name="EastWall" type="Sprite3D" parent="." unique_id=1928741659]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
+modulate = Color(1, 0.85708, 0.89056754, 1)
+shaded = true
+texture_filter = 0
+texture = ExtResource("10_a4ruj")
+
+[node name="VentButton" type="StaticBody3D" parent="." unique_id=1783333874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 3.75, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VentButton" unique_id=251591205]
+mesh = SubResource("BoxMesh_u8cxe")
+
+[node name="Pipe" type="Sprite3D" parent="." unique_id=660704135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2499716, -4.1811247)
+pixel_size = 0.02
+shaded = true
+texture_filter = 0
+texture = ExtResource("13_17ehr")
+
+[node name="Back" type="Sprite3D" parent="Pipe" unique_id=717044970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6118844, -0.20850885, 0.43348265)
+modulate = Color(0, 0, 0, 1)
+pixel_size = 0.0012
+texture_filter = 0
+texture = ExtResource("3_bhgus")
+
+[node name="ValveInteg" type="Label3D" parent="Pipe/Back" unique_id=1706943368]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.020673752)
+texture_filter = 0
+modulate = Color(0.8509804, 0, 0, 1)
+text = "Valve
+Self
+Hold
+Integrity:
+0.0"
+font = ExtResource("14_7258p")
+uppercase = true
+
+[node name="Cog" type="StaticBody3D" parent="." unique_id=1200703700]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 1.2499716, -4.008806)
+
+[node name="CogArt" type="Sprite3D" parent="Cog" unique_id=1487843013]
+offset = Vector2(4, 0)
+shaded = true
+texture_filter = 0
+texture = ExtResource("15_o46dp")
+
+[node name="ZaWarudo" type="WorldEnvironment" parent="." unique_id=1649743880]
+environment = SubResource("Environment_gqj3n")
+
+[node name="Switch" type="StaticBody3D" parent="." unique_id=1604297633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3542175, -0.40308785, -0.5428454)
+
+[node name="SwitchArt" type="Sprite3D" parent="Switch" unique_id=916235842]
+unique_name_in_owner = true
+transform = Transform3D(0.80493826, 0, 0.5933585, 0, 1, 0, -0.5933585, 0, 0.80493826, 0, 0, 0)
+pixel_size = 0.0025
+shaded = true
+texture_filter = 0
+texture = ExtResource("16_vi0kn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch" unique_id=407036523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019042969, 0.022705078, 0.023906708)
+shape = SubResource("BoxShape3D_aw3fh")
+
+[node name="Tick" type="AudioStreamPlayer3D" parent="Switch" unique_id=1041976007]
+stream = ExtResource("7_m03b8")
+pitch_scale = 3.0
+max_polyphony = 2
+
+[node name="Lighting" type="AreaLight3D" parent="." unique_id=877563247]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.891841, 0)
+light_color = Color(1, 0.7337254, 0.74716777, 1)
+light_energy = 9.9
+light_indirect_energy = 16.0
+light_size = 1.0
+area_range = 64.635
+
+[node name="JamPainting" type="Sprite3D" parent="." unique_id=1889543730]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5576625, 2.1479952, 2.0520656)
+pixel_size = 0.004
+shaded = true
+texture_filter = 0
+texture = ExtResource("22_1vxeg")
+
+[node name="Nob" type="StaticBody3D" parent="JamPainting" unique_id=304153971]
+transform = Transform3D(1, 0, -4.371139e-08, -4.371139e-08, 1.9106855e-15, -1, 0, 1, 1.9106855e-15, 1.4999999, 1, -2.1)
+
+[node name="Nobmodel" type="MeshInstance3D" parent="JamPainting/Nob" unique_id=508737703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+mesh = SubResource("CylinderMesh_na5bs")
+
+[node name="Nobmodelext" type="MeshInstance3D" parent="JamPainting/Nob/Nobmodel" unique_id=1408589288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.1871506, 0.24823809, 0)
+mesh = SubResource("BoxMesh_ae3hi")
+
+[connection signal="input_event" from="JamPainting/Nob" to="JamPainting" method="_on_nob_input_event"]
+[connection signal="mouse_entered" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_entered"]
+[connection signal="mouse_exited" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_exited"]
