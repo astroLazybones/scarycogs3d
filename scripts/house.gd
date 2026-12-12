@@ -11,11 +11,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	$"../Camera3D/ColorRect".color[3] -= delta/5
 
 func _physics_process(delta: float) -> void:
 	if self.position.y > -8.65 && sun && Input.is_action_pressed("Clicky"):
-		print($"../Sun".rotation_degrees.z)
 		$"../Sun".rotation.z = max($"../Sun".rotation.z - 0.015, deg_to_rad(-750))
 		$Crumbling.playing = true
 		$"../Rublee".emitting = true

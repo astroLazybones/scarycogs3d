@@ -144,7 +144,7 @@ material = SubResource("StandardMaterial3D_j82yb")
 size = Vector3(0.2, 0.2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j82yb"]
-size = Vector3(0.001, 6.452429, 4.2397404)
+size = Vector3(0.001, 6.7423277, 4.012572)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bew2o"]
 size = Vector3(0.7233887, 0.46142578, 0.03552246)
@@ -229,7 +229,7 @@ texture = ExtResource("7_0gmcu")
 [node name="StaticBody3D" type="StaticBody3D" parent="WestWall/Door" unique_id=530392491]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall/Door/StaticBody3D" unique_id=67154941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019622803, -0.03116417, -0.0413208)
+transform = Transform3D(0.9999947, 0, -8.526513e-14, 0, 1, 0, 8.526513e-14, 0, 0.9999947, -0.019622803, -0.03116417, -0.0413208)
 shape = SubResource("BoxShape3D_lgm7b")
 
 [node name="TechnicallyHandleRattle" type="AudioStreamPlayer3D" parent="WestWall/Door/StaticBody3D" unique_id=1166127722]
@@ -570,9 +570,10 @@ max_polyphony = 2
 
 [node name="Exit" type="StaticBody3D" parent="." unique_id=1345817349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3652763, 0, 2.4654303)
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Exit" unique_id=1336083741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.67127657, -2.3357878, -0.42823315)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0444546, -2.1908383, 0.23070288)
 shape = SubResource("BoxShape3D_j82yb")
 
 [node name="Key" type="StaticBody3D" parent="." unique_id=713921877]

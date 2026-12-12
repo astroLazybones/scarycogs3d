@@ -66,6 +66,7 @@ func _on_static_body_3d_input_event(camera: Node, event: InputEvent, event_posit
 			$WestWall/Door/StaticBody3D/TechnicallyHandleRattle.play()
 		elif $WestWall/Door.rotation.y == 0:
 			$WestWall/Door/StaticBody3D/DoorOpen.play()
+			$Exit.visible = true
 			$WestWall/Door.rotation_degrees.y = -38
 			$WestWall/Door.position.x = -2.61
 			$WestWall/Door.position.y = -1.47

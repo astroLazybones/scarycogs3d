@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 		if $"../Camera3D/FadeOut".mesh.size.x >= 2:
 			$"../Camera3D/lv".modulate[3] = lerp($"../Camera3D/lv".modulate[3], 0.0, 3*delta)
 		if $"../Camera3D/FadeOut".mesh.size.x >= 8:
-			print("wha")
+			get_tree().change_scene_to_file("res://scenes/Outside.tscn")
 		
 		
 func _on_lv_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
