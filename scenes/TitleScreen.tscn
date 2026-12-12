@@ -160,22 +160,20 @@ stream = ExtResource("11_jk6fi")
 pitch_scale = 3.0
 
 [node name="SpeedComp" type="StaticBody3D" parent="Camera3D" unique_id=2068320613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.556267, -0.6572047, -1.6413107)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.657, -1.641)
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/SpeedComp" unique_id=136426091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.0206604, 0.002960205)
 shape = SubResource("BoxShape3D_dchwh")
 
 [node name="Star" type="Sprite3D" parent="Camera3D/SpeedComp" unique_id=1535776953]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5711105, 0, 0)
 pixel_size = 0.001
 texture_filter = 0
 texture = ExtResource("12_2n7uf")
 
 [node name="Ping" type="AudioStreamPlayer3D" parent="Camera3D/SpeedComp" unique_id=1927107560]
 stream = ExtResource("11_jk6fi")
-pitch_scale = 3.0
+pitch_scale = 4.5
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=483194190]
 stream = ExtResource("6_85feu")
@@ -380,6 +378,7 @@ autoplay = true
 [connection signal="mouse_exited" from="Camera3D/Play" to="." method="_on_play_mouse_exited"]
 [connection signal="input_event" from="Camera3D/Quit" to="." method="_on_quit_input_event"]
 [connection signal="input_event" from="Camera3D/Comp" to="." method="_on_comp_input_event"]
+[connection signal="input_event" from="Camera3D/SpeedComp" to="." method="_on_speed_comp_input_event"]
 [connection signal="input_event" from="Switch" to="." method="_on_switch_input_event"]
 [connection signal="input_event" from="JamPainting/Nob" to="JamPainting" method="_on_nob_input_event"]
 [connection signal="mouse_entered" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_entered"]
