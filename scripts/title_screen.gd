@@ -66,3 +66,8 @@ func _on_switch_input_event(camera: Node, event: InputEvent, event_position: Vec
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky"):
 		$Switch/Tick.play()
 		$%SwitchArt.flip_v = !$%SwitchArt.flip_v
+
+
+func _on_comp_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky"):
+		$Camera3D/Comp/Ping.play()

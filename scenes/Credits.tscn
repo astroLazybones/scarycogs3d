@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dqeggghxscpg"]
 
 [ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="1_0bpdh"]
-[ext_resource type="Script" uid="uid://0ohjk6m2ydyb" path="res://scenes/credits.gd" id="1_2ckv8"]
+[ext_resource type="Script" uid="uid://0ohjk6m2ydyb" path="res://scripts/credits.gd" id="1_2ckv8"]
 [ext_resource type="AudioStream" uid="uid://bnake61rs3vdj" path="res://assets/used/music/credits.wav" id="3_0ctdu"]
 
 [sub_resource type="Environment" id="Environment_yeqti"]

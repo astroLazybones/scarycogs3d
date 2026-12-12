@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="9_f48o8"]
 [ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="10_1bmgf"]
 [ext_resource type="Texture2D" uid="uid://cvpnony2b8wpp" path="res://assets/used/images/star.png" id="10_dchwh"]
+[ext_resource type="AudioStream" uid="uid://drd3nnw4osqom" path="res://assets/used/sounds/ping.wav" id="11_jk6fi"]
 [ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="11_v0xar"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="13_3mdse"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="14_3mdse"]
@@ -36,6 +37,9 @@ size = Vector3(2.85, 1.4, 0.12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v0xar"]
 size = Vector3(1.1814117, 1.1073608, 0.053230286)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dchwh"]
+size = Vector3(0.57250977, 0.5639038, 0.1437378)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60boe"]
 albedo_color = Color(0, 0, 1, 1)
@@ -136,12 +140,22 @@ pixel_size = 0.005
 texture_filter = 0
 texture = ExtResource("26_hvy54")
 
-[node name="Comp" type="Sprite3D" parent="Camera3D" unique_id=1690978506]
+[node name="Comp" type="StaticBody3D" parent="Camera3D" unique_id=1657588117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.556267, -0.6572047, -1.6413107)
 visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Comp" unique_id=138806465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.0206604, 0.002960205)
+shape = SubResource("BoxShape3D_dchwh")
+
+[node name="Star" type="Sprite3D" parent="Camera3D/Comp" unique_id=1690978506]
 pixel_size = 0.001
 texture_filter = 0
 texture = ExtResource("10_dchwh")
+
+[node name="Ping" type="AudioStreamPlayer3D" parent="Camera3D/Comp" unique_id=226009508]
+stream = ExtResource("11_jk6fi")
+pitch_scale = 3.0
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=483194190]
 stream = ExtResource("6_85feu")
@@ -339,6 +353,7 @@ mesh = SubResource("BoxMesh_2n7uf")
 [connection signal="mouse_entered" from="Camera3D/Play" to="." method="_on_play_mouse_entered"]
 [connection signal="mouse_exited" from="Camera3D/Play" to="." method="_on_play_mouse_exited"]
 [connection signal="input_event" from="Camera3D/Quit" to="." method="_on_quit_input_event"]
+[connection signal="input_event" from="Camera3D/Comp" to="." method="_on_comp_input_event"]
 [connection signal="input_event" from="Switch" to="." method="_on_switch_input_event"]
 [connection signal="input_event" from="JamPainting/Nob" to="JamPainting" method="_on_nob_input_event"]
 [connection signal="mouse_entered" from="JamPainting/Nob" to="JamPainting" method="_on_nob_mouse_entered"]

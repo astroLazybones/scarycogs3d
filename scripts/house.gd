@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		if $"../Camera3D/SnapOut".position.y < 0:
 			$"../Camera3D/SnapOut".position.y = min($"../Camera3D/SnapOut".position.y + delta*100, 0.0)
 		else:
-			get_tree().change_scene_to_file("res://scenes/TitleScreen.tscn")
+			get_tree().change_scene_to_file("res://scenes/Credits.tscn")
 	else:
 		$Crumbling.playing = false
 		$"../Rublee".emitting = false
