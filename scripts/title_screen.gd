@@ -15,7 +15,11 @@ func _ready() -> void:
 	if FileAccess.file_exists("user://thankyou.4playing"):
 		if file.get_as_text() == "<3":
 			$Camera3D/Comp.visible = true
-
+	
+	var fastfile = FileAccess.open("user://ty4play.ingfast", FileAccess.READ)
+	if FileAccess.file_exists("user://ty4play.ingfast"):
+		if file.get_as_text() == ">>>":
+			$Camera3D/SpeedComp.visible = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

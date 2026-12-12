@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cvpnony2b8wpp" path="res://assets/used/images/star.png" id="10_dchwh"]
 [ext_resource type="AudioStream" uid="uid://drd3nnw4osqom" path="res://assets/used/sounds/ping.wav" id="11_jk6fi"]
 [ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="11_v0xar"]
+[ext_resource type="Texture2D" uid="uid://pmhhpq2iehom" path="res://assets/used/images/speedstar.png" id="12_2n7uf"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="13_3mdse"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="14_3mdse"]
 [ext_resource type="Script" uid="uid://1tiy7m7ffudi" path="res://scripts/titlecog.gd" id="14_f48o8"]
@@ -154,6 +155,24 @@ texture_filter = 0
 texture = ExtResource("10_dchwh")
 
 [node name="Ping" type="AudioStreamPlayer3D" parent="Camera3D/Comp" unique_id=226009508]
+stream = ExtResource("11_jk6fi")
+pitch_scale = 3.0
+
+[node name="SpeedComp" type="StaticBody3D" parent="Camera3D" unique_id=2068320613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.556267, -0.6572047, -1.6413107)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/SpeedComp" unique_id=136426091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.0206604, 0.002960205)
+shape = SubResource("BoxShape3D_dchwh")
+
+[node name="Star" type="Sprite3D" parent="Camera3D/SpeedComp" unique_id=1535776953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5711105, 0, 0)
+pixel_size = 0.001
+texture_filter = 0
+texture = ExtResource("12_2n7uf")
+
+[node name="Ping" type="AudioStreamPlayer3D" parent="Camera3D/SpeedComp" unique_id=1927107560]
 stream = ExtResource("11_jk6fi")
 pitch_scale = 3.0
 

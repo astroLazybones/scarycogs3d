@@ -124,6 +124,9 @@ func _on_hidden_button_mouse_exited() -> void:
 
 func _on_exit_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Clicky") && Input.is_action_pressed("LockVision") && event.is_action_pressed("Clicky"):
+		if countdown > 0:
+			var file = FileAccess.open("user://ty4play.ingfast", FileAccess.WRITE)
+			file.store_string(">>>")
 		get_tree().change_scene_to_file("res://scenes/ExitingHouse.tscn")
 
 func _on_exit_mouse_entered() -> void:
