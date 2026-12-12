@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="1_udpx5"]
 [ext_resource type="Script" uid="uid://vj4vwt776750" path="res://scripts/house.gd" id="2_nsm10"]
 [ext_resource type="AudioStream" uid="uid://bicqkuvs0kmkj" path="res://assets/used/sounds/fog.wav" id="3_8lkp2"]
+[ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="4_rn6ye"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nsm10"]
 albedo_color = Color(0.4745098, 0.84313726, 0, 1)
@@ -63,12 +64,36 @@ environment = SubResource("Environment_p61qw")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1062657170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.94518, 0)
 
-[node name="ColorRect" type="ColorRect" parent="Camera3D" unique_id=2021612066]
+[node name="Fadein" type="ColorRect" parent="Camera3D" unique_id=2021612066]
 offset_left = -22.0
 offset_top = -10.0
 offset_right = 653.0
 offset_bottom = 502.0
 mouse_filter = 2
+
+[node name="SnapOut" type="ColorRect" parent="Camera3D" unique_id=1529787351]
+anchors_preset = -1
+anchor_left = 0.52400005
+anchor_top = -22.304
+anchor_right = 0.52400005
+anchor_bottom = -22.304
+offset_left = -495.36005
+offset_top = 9625.92
+offset_right = 504.63995
+offset_bottom = 10360.92
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Camera3D/SnapOut" unique_id=242209806]
+texture_filter = 1
+layout_mode = 0
+offset_left = 320.0
+offset_top = 880.0
+offset_right = 640.0
+offset_bottom = 903.0
+theme_override_fonts/font = ExtResource("4_rn6ye")
+text = "ok the game is over bye bye"
+horizontal_alignment = 1
 
 [node name="Rublee" type="CPUParticles3D" parent="." unique_id=911897244]
 transform = Transform3D(-0.28524974, -0.95845324, 0, 0.95845324, -0.28524974, 0, 0, 0, 1, -22.586506, 15.117121, -119.100426)

@@ -11,7 +11,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$"../Camera3D/ColorRect".color[3] -= delta/5
+	$"../Camera3D/Fadein".color[3] -= delta/5
 
 func _physics_process(delta: float) -> void:
 	if self.position.y > -8.65 && sun && Input.is_action_pressed("Clicky"):
@@ -29,11 +29,16 @@ func _physics_process(delta: float) -> void:
 		$"../Rublee".emitting = false
 		$"../Rublee2".emitting = false
 		$"../Rublee3".emitting = false
+		if $"../Camera3D/SnapOut".position.y < 0:
+			$"../Camera3D/SnapOut".position.y = min($"../Camera3D/SnapOut".position.y + delta*100, 0.0)
+		else:
+			get_tree().change_scene_to_file("res://scenes/TitleScreen.tscn")
 	else:
 		$Crumbling.playing = false
 		$"../Rublee".emitting = false
 		$"../Rublee2".emitting = false
 		$"../Rublee3".emitting = false
+		
 
 func _on_sun_mouse_entered() -> void:
 	sun = true
