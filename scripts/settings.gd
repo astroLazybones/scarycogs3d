@@ -6,6 +6,8 @@ func _ready() -> void:
 		var mutfile = FileAccess.open("user://mute.pls", FileAccess.READ)
 		if mutfile.get_as_text() != "shh":
 			$Mute/BoxBox/Tick.visible = false
+	else:
+		$Mute/BoxBox/Tick.visible = false
 	$Tick.play()
 
 
