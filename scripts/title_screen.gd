@@ -11,8 +11,8 @@ func _ready() -> void:
 	Input.set_custom_mouse_cursor(null)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
-	if FileAccess.file_exists("mute.pls"):
-		var mutfile = FileAccess.open("mute.pls", FileAccess.READ)
+	if FileAccess.file_exists("user://mute.pls"):
+		var mutfile = FileAccess.open("user://mute.pls", FileAccess.READ)
 		if mutfile.get_as_text() == "shh":
 			$ThemeSong.playing = false
 	
@@ -75,7 +75,6 @@ func _on_switch_input_event(camera: Node, event: InputEvent, event_position: Vec
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky"):
 		$Switch/Tick.play()
 		$%SwitchArt.flip_v = !$%SwitchArt.flip_v
-
 
 func _on_comp_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky"):
