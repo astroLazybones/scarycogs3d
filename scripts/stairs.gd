@@ -1,7 +1,6 @@
 extends Node3D
 
 var lef = true
-var positions = Vector2i(0,0)
 var leaving = false
 
 func _ready():
@@ -37,5 +36,4 @@ func _on_lv_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> vo
 
 func _on_re_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseMotion || event is InputEventMouseButton && !leaving:
-		positions = Vector2i(randi_range(0,640), randi_range(0,480))
-		$"../Camera3D/re".position = positions
+		$"../Camera3D/re".position = Vector2i(randi_range(0,640), randi_range(0,480))
