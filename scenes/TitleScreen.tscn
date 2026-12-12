@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://5bteu88q34lu" path="res://assets/used/images/instruct5.png" id="25_0d6if"]
 [ext_resource type="Texture2D" uid="uid://caorlkrtyx2j8" path="res://assets/used/images/HARDMODE.png" id="26_hvy54"]
 [ext_resource type="Texture2D" uid="uid://dihtq7wq02k10" path="res://assets/used/images/painting.png" id="27_dchwh"]
+[ext_resource type="AudioStream" uid="uid://dt5pfufsbxc8q" path="res://assets/used/music/title.wav" id="30_gyoo8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8k5og"]
 size = Vector3(1.4, 0.6, 0.1)
@@ -364,6 +365,12 @@ mesh = SubResource("CylinderMesh_jk6fi")
 [node name="Nobmodelext" type="MeshInstance3D" parent="JamPainting/Nob/Nobmodel" unique_id=278393468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.1871506, 0.24823809, 0)
 mesh = SubResource("BoxMesh_2n7uf")
+
+[node name="ThemeSong" type="AudioStreamPlayer3D" parent="." unique_id=1416589458]
+stream = ExtResource("30_gyoo8")
+volume_db = -43.476
+pitch_scale = 2.86
+autoplay = true
 
 [connection signal="input_event" from="Camera3D/Settings" to="." method="_on_settings_input_event"]
 [connection signal="mouse_entered" from="Camera3D/Settings" to="." method="_on_settings_mouse_entered"]

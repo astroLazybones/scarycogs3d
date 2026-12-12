@@ -96,5 +96,55 @@ texture = ExtResource("3_j1j16")
 stream = ExtResource("7_slqrs")
 pitch_scale = 3.0
 
+[node name="Mute" type="StaticBody2D" parent="." unique_id=1507772383]
+position = Vector2(0, 120)
+disable_mode = 2
+input_pickable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mute" unique_id=1321387813]
+z_index = 12
+position = Vector2(392, 247.00003)
+rotation = -3.1415925
+scale = Vector2(0.97676224, 1.1257809)
+shape = SubResource("RectangleShape2D_0hol4")
+
+[node name="Label" type="Label" parent="Mute" unique_id=209759467]
+z_index = 2
+texture_filter = 1
+offset_left = 3.0
+offset_top = 217.0
+offset_right = 416.0
+offset_bottom = 268.0
+theme_override_fonts/font = ExtResource("4_slqrs")
+text = "Mute that awful titlescreen
+\"music\" that is
+only there to fill the silence"
+horizontal_alignment = 1
+
+[node name="Border" type="ColorRect" parent="Mute" unique_id=1436998297]
+z_index = 1
+offset_left = 371.0
+offset_top = 226.0
+offset_right = 413.0
+offset_bottom = 268.0
+mouse_filter = 2
+color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+
+[node name="BoxBox" type="ColorRect" parent="Mute" unique_id=1861884018]
+z_index = 1
+offset_left = 372.0
+offset_top = 227.0
+offset_right = 412.0
+offset_bottom = 267.0
+mouse_filter = 2
+
+[node name="Tick" type="Sprite2D" parent="Mute/BoxBox" unique_id=681197274]
+visible = false
+z_index = 1
+texture_filter = 1
+position = Vector2(22, -11)
+texture = ExtResource("3_j1j16")
+
 [connection signal="input_event" from="Exit" to="." method="_on_exit_input_event"]
 [connection signal="input_event" from="Fullscreen" to="." method="_on_fullscreen_input_event"]
+[connection signal="input_event" from="Mute" to="." method="_on_mute_input_event"]
