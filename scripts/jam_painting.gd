@@ -16,10 +16,12 @@ func _on_nob_input_event(camera: Node, event: InputEvent, event_position: Vector
 		crankedto += 1
 		$Nob.rotation_degrees.x = $Nob.rotation_degrees.x + 360/20.0
 		if crankedto == 11:
+			$Nob/Correct.play()
 			$"../CodeHandler".visible = true
 			$"../Submit".visible = true
 			$"../Clear".visible = true
 		elif crankedto > 11:
+			$Nob/Wrong.play()
 			crankedto = 0
 			$Nob.rotation_degrees.x = 90
 			$"../CodeHandler".visible = false

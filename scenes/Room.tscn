@@ -624,6 +624,15 @@ stream = ExtResource("5_6iwk6")
 pitch_scale = 3.0
 max_polyphony = 2
 
+[node name="Wrong" type="AudioStreamPlayer3D" parent="JamPainting/Nob" unique_id=1882042730]
+transform = Transform3D(1, 3.3407487e-22, 0, 3.3407487e-22, 1, 0, 0, 0, 1, 0, 0, 0)
+stream = ExtResource("17_xihw3")
+pitch_scale = 2.3
+
+[node name="Correct" type="AudioStreamPlayer3D" parent="JamPainting/Nob" unique_id=795123193]
+transform = Transform3D(-4.3711392e-08, 3.3407487e-22, 1, 0, 1, -2.6865725e-16, -1, 0, -4.3711392e-08, -0.45339394, 3.079, 3.5477173)
+stream = ExtResource("18_100yv")
+
 [node name="CodeHandler" type="Node3D" parent="." unique_id=975282559]
 visible = false
 script = ExtResource("15_4xoq1")
