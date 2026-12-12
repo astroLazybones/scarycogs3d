@@ -65,6 +65,7 @@ environment = SubResource("Environment_p61qw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.94518, 0)
 
 [node name="Fadein" type="ColorRect" parent="Camera3D" unique_id=2021612066]
+texture_filter = 1
 offset_left = -22.0
 offset_top = -10.0
 offset_right = 653.0
@@ -72,6 +73,7 @@ offset_bottom = 502.0
 mouse_filter = 2
 
 [node name="SnapOut" type="ColorRect" parent="Camera3D" unique_id=1529787351]
+texture_filter = 1
 anchors_preset = -1
 anchor_left = 0.52400005
 anchor_top = -22.304

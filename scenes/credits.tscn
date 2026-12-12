@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dqeggghxscpg"]
+
+[ext_resource type="FontFile" uid="uid://cb4arh0pg8rpd" path="res://assets/used/fonts/VCR_OSD_MONO_1.001.ttf" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://0ohjk6m2ydyb" path="res://scenes/credits.gd" id="1_2ckv8"]
+[ext_resource type="AudioStream" uid="uid://bnake61rs3vdj" path="res://assets/used/music/credits.wav" id="3_0ctdu"]
+
+[sub_resource type="Environment" id="Environment_yeqti"]
+background_mode = 1
+
+[node name="Credits" type="Node3D" unique_id=1548490253]
+script = ExtResource("1_2ckv8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=440892208]
+environment = SubResource("Environment_yeqti")
+
+[node name="Credits" type="Label3D" parent="." unique_id=441189997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5592772)
+texture_filter = 0
+text = "Congrats! You beat the game!"
+font = ExtResource("1_0bpdh")
+font_size = 25
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=68610284]
+
+[node name="Music" type="AudioStreamPlayer3D" parent="." unique_id=13359393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5592772)
+stream = ExtResource("3_0ctdu")
+autoplay = true

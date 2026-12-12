@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://cnqihujq7vg0k" path="res://scripts/black_flashlighttscreen.gd" id="8_ijstc"]
 [ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="9_f48o8"]
 [ext_resource type="Texture2D" uid="uid://crh2evmtqco2k" path="res://assets/used/images/wallwithdoor.png" id="10_1bmgf"]
+[ext_resource type="Texture2D" uid="uid://cvpnony2b8wpp" path="res://assets/used/images/star.png" id="10_dchwh"]
 [ext_resource type="Texture2D" uid="uid://jc1l0dhjj84i" path="res://assets/used/images/door.png" id="11_v0xar"]
 [ext_resource type="Texture2D" uid="uid://6c2jpm761sb6" path="res://assets/used/images/pipe.png" id="13_3mdse"]
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="14_3mdse"]
@@ -105,6 +106,7 @@ texture = ExtResource("5_vq22d")
 [node name="Fade" type="Sprite3D" parent="Camera3D" unique_id=1704701316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29412246)
 modulate = Color(0, 0, 0, 0)
+texture_filter = 0
 texture = ExtResource("5_4l16e")
 
 [node name="Quit" type="StaticBody3D" parent="Camera3D" unique_id=1390369103]
@@ -133,6 +135,13 @@ visible = false
 pixel_size = 0.005
 texture_filter = 0
 texture = ExtResource("26_hvy54")
+
+[node name="Comp" type="Sprite3D" parent="Camera3D" unique_id=1690978506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.556267, -0.6572047, -1.6413107)
+visible = false
+pixel_size = 0.001
+texture_filter = 0
+texture = ExtResource("10_dchwh")
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=483194190]
 stream = ExtResource("6_85feu")
@@ -295,6 +304,7 @@ texture = ExtResource("23_0d6if")
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -4.5341907, -2.1062586, -0.22160661)
 pixel_size = 0.001
 shaded = true
+texture_filter = 0
 texture = ExtResource("24_bdpe2")
 
 [node name="Instruction5" type="Sprite3D" parent="." unique_id=523771738]

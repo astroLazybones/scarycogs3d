@@ -449,6 +449,7 @@ texture = ExtResource("29_uu2tf")
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -4.5341907, -2.1062586, -0.22160661)
 pixel_size = 0.001
 shaded = true
+texture_filter = 0
 texture = ExtResource("30_3kpot")
 
 [node name="LockCheck" type="Node3D" parent="." unique_id=1753263741]
@@ -583,6 +584,7 @@ visible = false
 [node name="Art" type="Sprite3D" parent="Key" unique_id=682853228]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 pixel_size = 0.001
+texture_filter = 0
 texture = ExtResource("39_veq03")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Key" unique_id=87032786]

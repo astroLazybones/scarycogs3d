@@ -10,6 +10,11 @@ var quit = false
 func _ready() -> void:
 	Input.set_custom_mouse_cursor(null)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	var file = FileAccess.open("user://thankyou.4playing", FileAccess.READ)
+	if FileAccess.file_exists("user://thankyou.4playing"):
+		if file.get_as_text() == "<3":
+			$Camera3D/Comp.visible = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
