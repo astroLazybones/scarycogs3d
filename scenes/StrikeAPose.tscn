@@ -3,8 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cbyoetc1qe35i" path="res://assets/used/images/propertitle.png" id="2_qy7ns"]
 [ext_resource type="Texture2D" uid="uid://ct2lvol0nxetw" path="res://assets/used/images/amazingfloor.png" id="3_bhgus"]
 [ext_resource type="Texture2D" uid="uid://caorlkrtyx2j8" path="res://assets/used/images/HARDMODE.png" id="4_ikmrc"]
-[ext_resource type="Texture2D" uid="uid://cvpnony2b8wpp" path="res://assets/used/images/star.png" id="5_f0gkl"]
-[ext_resource type="AudioStream" uid="uid://drd3nnw4osqom" path="res://assets/used/sounds/ping.wav" id="6_r4vgg"]
 [ext_resource type="AudioStream" uid="uid://px71n574cene" path="res://assets/used/sounds/tick.wav" id="7_m03b8"]
 [ext_resource type="Texture2D" uid="uid://bwo588as2nd1h" path="res://assets/used/images/ventwall.png" id="8_p0hgx"]
 [ext_resource type="Texture2D" uid="uid://d2v7vtsr4fut0" path="res://assets/used/images/fan.png" id="9_68e3g"]
@@ -16,9 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://bcu2ccalbiso7" path="res://assets/used/images/cog.png" id="15_o46dp"]
 [ext_resource type="Texture2D" uid="uid://ckop1b5hwabcg" path="res://assets/used/images/switch.png" id="16_vi0kn"]
 [ext_resource type="Texture2D" uid="uid://dihtq7wq02k10" path="res://assets/used/images/painting.png" id="22_1vxeg"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_doxdx"]
-size = Vector3(0.57250977, 0.5639038, 0.1437378)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60boe"]
 albedo_color = Color(0, 0, 1, 1)
@@ -81,23 +76,6 @@ visible = false
 pixel_size = 0.005
 texture_filter = 0
 texture = ExtResource("4_ikmrc")
-
-[node name="Comp" type="StaticBody3D" parent="Camera3D" unique_id=742258242]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.556267, -0.6572047, -1.6413107)
-visible = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Comp" unique_id=1420445336]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.0206604, 0.002960205)
-shape = SubResource("BoxShape3D_doxdx")
-
-[node name="Star" type="Sprite3D" parent="Camera3D/Comp" unique_id=1235477574]
-pixel_size = 0.001
-texture_filter = 0
-texture = ExtResource("5_f0gkl")
-
-[node name="Ping" type="AudioStreamPlayer3D" parent="Camera3D/Comp" unique_id=413804162]
-stream = ExtResource("6_r4vgg")
-pitch_scale = 3.0
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="." unique_id=508292758]
 stream = ExtResource("7_m03b8")
