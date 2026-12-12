@@ -25,8 +25,10 @@ func _process(delta: float) -> void:
 		$"../Camera3D/re".modulate[3] = lerp($"../Camera3D/re".modulate[3], 0.0, 2*delta)
 		$"../Camera3D/FadeOut".rotate_z(delta*1.2)
 		$"../Camera3D/FadeOut".mesh.size = Vector3($"../Camera3D/FadeOut".mesh.size[0]+delta/1.3,$"../Camera3D/FadeOut".mesh.size[1]+delta/1.3,0)
-		if $"../Camera3D/FadeOut".mesh.size.x >= 4:
-			pass
+		if $"../Camera3D/FadeOut".mesh.size.x >= 2:
+			$"../Camera3D/lv".modulate[3] = lerp($"../Camera3D/lv".modulate[3], 0.0, 3*delta)
+		if $"../Camera3D/FadeOut".mesh.size.x >= 8:
+			print("wha")
 		
 		
 func _on_lv_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -35,5 +37,5 @@ func _on_lv_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> vo
 
 
 func _on_re_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseMotion || event is InputEventMouseButton && !leaving:
+	if event.is_action_pressed("Clicky") && Input.is_action_just_pressed("Clicky") && !leaving:
 		$"../Camera3D/re".position = Vector2i(randi_range(0,640), randi_range(0,480))
